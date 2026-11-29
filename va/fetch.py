@@ -17,6 +17,6 @@ def run(url, name, cookies=None):
             hint = ("\nInstagram needs a logged-in session. Export cookies.txt from your browser yourself (do NOT paste it in chat), "
                     "save it as inputs/cookies.txt and re-run with --cookies inputs/cookies.txt. Or simply upload the video file.")
         if "403" in r.stderr or "proxy" in r.stderr.lower():
-            hint += "\nThe sandbox network allowlist may be blocking this host; upload the file instead."
+            hint += "\nThe host refused or the network blocked it; upload the file instead."
         raise SystemExit(r.stderr[-800:] + hint)
     return str(out / f"{name}.mp4")

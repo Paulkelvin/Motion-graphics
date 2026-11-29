@@ -275,8 +275,8 @@ the pipeline, rebuilds the clip from the recovered spec, and compares rebuild vs
 ### Environment notes
 - ffmpeg, OpenCV, librosa, PySceneDetect, faster-whisper, demucs (CPU torch), LPIPS, rapidocr, yt-dlp, Remotion 4 (Playwright Chromium) all work.
 - Found and fixed: faster-whisper's own decoder breaks on the installed PyAV (we pass decoded audio instead); stale cache after re-ingest.
-- apt mirrors, github raw, w3schools are blocked by the sandbox allowlist; Hugging Face works but rate-limits (429) on bursts.
-- The container is ephemeral: `scripts/setup.sh` rebuilds the toolchain, `scripts/selftest.sh` proves it.
+- Network policy for this environment is unrestricted, yet apt mirrors hung and github raw / w3schools returned 403 to curl (cause unconfirmed, possibly the sites themselves). Hugging Face works but rate-limits (429) on bursts; retry with a pause.
+- The container is ephemeral: `scripts/setup.sh` rebuilds the toolchain, `scripts/selftest.sh` proves it. Saving setup.sh as the environment's setup script needs the newer Claude app or claude.ai on a computer (the mobile app could not show the approval).
 - Instagram: site reachable, but yt-dlp needs a logged-in cookies file for reels. Upload the file, or export `cookies.txt` yourself.
 - No GPU, no Blender, no After Effects. Remotion licensing: free for individuals/small teams, paid above that. Do not reuse the reference's music, footage or assets.
 
