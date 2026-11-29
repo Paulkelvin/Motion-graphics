@@ -1,0 +1,10 @@
+{"elements": [
+ {"id": "sq",  "kind": "rect",    "roi": [120, 520, 160, 160],  "frames": [0, 44],  "bgFrame": 0},
+ {"id": "c1",  "kind": "ellipse", "roi": [240, 940, 120, 120],  "frames": [0, 44],  "bgFrame": 0},
+ {"id": "c2",  "kind": "ellipse", "roi": [480, 940, 120, 120],  "frames": [0, 44],  "bgFrame": 0},
+ {"id": "c3",  "kind": "ellipse", "roi": [720, 940, 120, 120],  "frames": [0, 44],  "bgFrame": 0},
+ {"id": "txt", "kind": "text",    "roi": [250, 1340, 580, 140], "frames": [0, 44],  "bgFrame": 0, "text": "HELLO"},
+ {"id": "w1",  "kind": "ellipse", "roi": [390, 550, 300, 300],  "frames": [45, 64], "bgFrame": 45},
+ {"id": "sl",  "kind": "rect",    "roi": [440, 1240, 200, 120], "frames": [45, 64], "bgFrame": 45},
+ {"id": "bar", "kind": "rect",    "roi": [390, 900, 300, 120],  "frames": [76, 104], "bgFrame": 76}
+]}

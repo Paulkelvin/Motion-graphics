@@ -1,0 +1,13 @@
+{
+ "note": "Truth table for src/GroundTruth.tsx (30fps, 1080x1920, 105 frames). Used to calibrate the analysis pipeline.",
+ "hard_cuts": [45],
+ "dissolve": {"start": 65, "end": 75, "easing": "linear"},
+ "sq":   {"prop": "cx", "from": 200, "to": 880, "start": 6, "end": 24, "bezier": [0.16, 1, 0.3, 1]},
+ "sq_opacity": {"start": 4, "end": 10, "easing": "linear"},
+ "circles": {"scale": "remotion spring damping 12 stiffness 180 mass 0.8 (zeta 0.5)", "starts": [10, 13, 16], "stagger": 3},
+ "text": {"text": "HELLO", "bezier": [0.42, 0, 0.58, 1], "start": 12, "end": 24},
+ "w1": {"scale": "remotion spring damping 14 stiffness 300 mass 1 (zeta 0.404, omega 17.3)", "start": 47},
+ "slide": {"prop": "cx", "from": 540, "to": 1400, "start": 52, "end": 62, "bezier": [0.7, 0, 0.84, 0]},
+ "bar_rotation": {"from": 0, "to": 45, "start": 80, "end": 95, "bezier": [0.65, 0, 0.35, 1]},
+ "audio_hits_frames": [6, 10, 13, 16, 45, 47, 52, 80]
+}

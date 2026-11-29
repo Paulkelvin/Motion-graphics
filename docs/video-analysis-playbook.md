@@ -208,41 +208,83 @@ Keep from the prompt as-is: frame-rule honesty, section 5 (linked animations), s
 
 ---
 
-## 11. Environment status and gap audit (verified, not assumed)
+## 11. What is built, and how well it works (measured, not assumed)
 
-Installed and tested here (`scripts/setup.sh` rebuilds all of it; `scripts/smoke_test.py` re-checks it):
+Everything below is in the repo and re-checked by `scripts/selftest.sh` (about 2 minutes). The self-test renders a clip with
+**known** cuts, easings, springs, stagger, rotation, dissolve and audio hits (`remotion-app/groundtruth.json`), recovers them with
+the pipeline, rebuilds the clip from the recovered spec, and compares rebuild vs original.
 
-| Need | Tool | Status |
+### Commands (`python -m va <cmd>`, data lands in `analysis/<id>/`)
+
+| command | stage | output |
 |---|---|---|
-| probe / cut / encode | ffmpeg 6.1, ffprobe, libx264/x265/ProRes | works |
-| scene cuts | PySceneDetect | works (found synthetic cuts at frames 30, 60) |
-| audio onsets / beats | librosa | works (onsets within 10 ms) |
-| word timestamps | faster-whisper (tiny model downloaded) | works; use larger model for real runs |
-| stem separation | demucs + CPU torch (weights host reachable) | installed |
-| tracking / flow | OpenCV | installed |
-| similarity | scikit-image SSIM, ffmpeg ssim/psnr, LPIPS (weights downloaded) | works |
-| OCR | rapidocr-onnxruntime | installed (tesseract unavailable: apt mirrors blocked) |
-| link download | yt-dlp | installed; Instagram needs login, so upload files |
-| render | Remotion 4 + GSAP, using Playwright Chromium | works (rendered a 1080x1920 H.264 clip) |
+| `fetch <url> <name> [--cookies f]` | 0 | `inputs/<name>.mp4` (yt-dlp) |
+| `ingest <file> <id> [--fps]` | 0 | constant-fps `source.mp4`, `audio.wav`, `meta.json` (VFR / low-res / low-bitrate warnings) |
+| `cuts <id>` | 1 | `cuts.json` (hard cuts, soft-transition candidates, shots, pacing stats), `contact_sheet.jpg` |
+| `frames <id> <a> <b> [--step]` | any | labelled frame strip for looking at a range |
+| `audio <id> [--model small] [--stems]` | 2 | loudness, onsets (+feature labels), BPM, beat grid, word-level transcript, stems/ducking |
+| `sync <id>` | 2 | each cut / motion start vs nearest onset, beat, word (lead / lands / follows, in ms) |
+| `visual <id>` | 3 | palette per shot, OCR text + boxes + size, grain, vignette |
+| `activity <id>` | 4 | where motion happens (regions + active frame ranges): use it to choose what to track |
+| `track <id>` | 4 | tracks the elements you list in `analysis/<id>/elements.json`, fits easing, finds stagger |
+| `transitions <id> [--window a b]` | 5 | per-frame A/B blend alpha, wipe/shift/zoom/blur metrics, ranked technique, frame strip |
+| `spec <id>` | 6 | `render-spec.json` + `report.md` |
+| `sfx <id>` | 6 | placeholder SFX at measured times, closed-loop calibrated (not the original sound) |
+| `compare <ref> <ours>` | 8 | SSIM, cut/onset/curve checks, side-by-side + difference video, worst frames |
+| `fonts <crop.png> "TEXT"` | 3 | ranked Google Fonts candidates |
 
-Gaps, ranked by how much they hurt:
+`elements.json` format: `{"elements":[{"id":"title","kind":"text|rect|ellipse","roi":[x,y,w,h],"frames":[a,b],"bgFrame":n,"text":"..."}]}`.
+`roi` = where the element is first visible (full-res pixels), `bgFrame` = a frame where it is not on screen yet.
 
-1. **The analysis scripts do not exist yet.** Tools are proven; the pipeline in section 2 is still a design. Build order: Stage 1 (cuts) -> Stage 2 (audio+sync) -> Stage 4 (tracking+curve fit) -> compare harness.
-2. **No real reference video yet**, so nothing is calibrated. Thresholds in section 5 are defaults.
-3. **Ephemeral container.** `.venv`, `node_modules`, model caches vanish when the sandbox is reclaimed. Mitigation: `scripts/setup.sh` + `requirements.txt` are committed. Optional: save the setup as the environment's setup script (needs your approval).
-4. **Instagram source quality.** Reels are re-encoded (compression noise hurts tracking and SSIM), may be variable frame rate (normalize to constant fps first), and audio is re-encoded AAC. Treat sub-pixel and sub-frame values as noisy; prefer the original export if you have it.
-5. **No GPU.** Fine for short clips. Large Whisper models, RAFT optical flow and demucs on long videos will be slow; use Farneback and chunking.
-6. **Font ID is weak.** No reliable automated identifier. Plan: OCR + glyph crops, then render Google Fonts candidates (host reachable) and compare visually.
-7. **Hard-to-replicate looks.** 3D (Blender/C4D), fluid/particles and plugin looks have no automated recovery. Flag and approximate, or composite pre-rendered layers. Blender is not installed.
-8. **Remotion licensing.** Free for individuals and small teams; companies above the size threshold need a paid license. Check remotion.pro/license before commercial use.
-9. **Rights.** Music, footage, characters and logos from the reference cannot be reused. We replicate timing, easing, structure and layout.
-10. **Known minor issues:** PySceneDetect prints a deprecation warning for `get_frames()` (works); ffmpeg here has no libvmaf (SSIM/PSNR/LPIPS cover us); torch installed is a CUDA-tagged build, unused on CPU (extra disk only).
+### Ground-truth results
+
+| what | truth | recovered |
+|---|---|---|
+| hard cut | frame 45 | 45 |
+| dissolve | frames 65-75, linear | 65-75, identified as linear blend |
+| audio hits | 8 hits | 8 found, max error 0.45 frame; cut lands on its hit within 9 ms |
+| `sq` move, bezier(.16,1,.3,1) | 200->880 | 201->878, curve error 0.3% of range |
+| spring, damping 12 / stiffness 180 / mass .8 | zeta 0.50, omega 15.0 | zeta 0.49, omega 15.2 (x3 elements) |
+| spring, damping 14 / stiffness 300 | zeta 0.404, omega 17.3 | zeta 0.411, omega 17.4 |
+| rotation 0->45 deg, bezier(.65,0,.35,1) | frames 80-95 | 0->45.0, curve error 0.3% |
+| text y 1440->1400, ease-in-out | | 1439->1401, curve error 3.2% |
+| stagger | 3 frames | 3 frames, consistent |
+| word timestamps (synthetic speech) | 15 words | 15/15 correct, language detected |
+| font ID (Poppins 700, blurred) | Poppins 700 | rank 1 (0.98 vs 0.80 runner-up) |
+| rebuild vs original | | SSIM 0.993 mean / 0.986 p5, cuts exact, audio 8/8 at 0 ms, tracks within 5% |
+
+### Known limits (found by testing, so they are real)
+
+1. **Ease tails are unobservable.** An exponential ease-out is within 1 px of its end long before it "ends", so the fit returns an
+   equivalent curve (e.g. `[0.195,0.846,0.38,0.974]` for a true `[0.16,1,0.3,1]`) with a shorter duration. Visually identical;
+   snap to a named preset only when within 2.5% (the tool does this and records `snapped`).
+2. **Elements that leave the frame cannot be fully fitted.** They are flagged `partial` and continued at their exit speed.
+   Treat as approximate and check by eye.
+3. **Fade-ins need the adaptive mask.** Handled, but very low-contrast elements on busy backgrounds can still fail; check tracks visually.
+4. **Tracking needs a clean `bgFrame` and a sensible `roi`.** It is a curated, semi-automatic tracker, not magic object discovery.
+   `activity` + the contact strips tell you what to list.
+5. **Stem-based ducking is approximate.** Measured 5.9 dB where truth was 9.9 dB on synthetic tones (stem leakage). Trust direction and rough size.
+6. **Soft-transition detection is a candidate list.** It found the dissolve with no false positives here, but animated full-screen
+   colour changes can fake one. `transitions` verifies each by fitting an A/B blend, and flags `NEEDS VISUAL REVIEW` when unsure.
+7. **Technique naming for complex transitions (match cut, portal, zoom-through, morph) is evidence, not a verdict.** The tool measures
+   blend, shift, zoom, blur, wipe fraction; a person (or I, looking at the strip) decides the technique.
+8. **Placeholder SFX are not the original sound.** They match timing and strength, nothing else. Source or license real sounds.
+9. **Not yet tested on real footage**: photographic video, camera shake, motion blur, heavy compression, real music. Expect to tune
+   thresholds on the first real video, then add it to the calibration set.
+
+### Environment notes
+- ffmpeg, OpenCV, librosa, PySceneDetect, faster-whisper, demucs (CPU torch), LPIPS, rapidocr, yt-dlp, Remotion 4 (Playwright Chromium) all work.
+- Found and fixed: faster-whisper's own decoder breaks on the installed PyAV (we pass decoded audio instead); stale cache after re-ingest.
+- apt mirrors, github raw, w3schools are blocked by the sandbox allowlist; Hugging Face works but rate-limits (429) on bursts.
+- The container is ephemeral: `scripts/setup.sh` rebuilds the toolchain, `scripts/selftest.sh` proves it.
+- Instagram: site reachable, but yt-dlp needs a logged-in cookies file for reels. Upload the file, or export `cookies.txt` yourself.
+- No GPU, no Blender, no After Effects. Remotion licensing: free for individuals/small teams, paid above that. Do not reuse the reference's music, footage or assets.
 
 ## 9. Study notes and learnings log
 
 Append here as we learn. One line per finding: date, source video, observation, reusable rule.
 
-- (empty)
+- 2026-11: ground-truth clip (Remotion) used to calibrate: spring zeta/omega and bezier curves are recoverable to within a few %; fade-ins must not be read as scale pops; tails of ease-outs are unobservable.
 
 ## 10. Open questions
 - Target output: rendered video (Remotion) only, or also an interactive web version (GSAP)?
