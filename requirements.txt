@@ -1,0 +1,16 @@
+yt-dlp
+opencv-python-headless
+numpy
+scipy
+scikit-image
+scikit-learn
+librosa
+soundfile
+scenedetect
+faster-whisper
+pandas
+matplotlib
+pillow
+lpips
+rapidocr-onnxruntime
+demucs

@@ -185,7 +185,7 @@ Rules of thumb:
   - Only download content you have the right to study. We reproduce the **style** (timing, easing, structure), not their assets, footage, music or characters.
 - So: send the link and I'll try, but expect that uploading the file is the dependable path.
 
-Tooling not yet installed in this environment (ffmpeg/ffprobe are present): `yt-dlp`, `opencv-python`, `librosa`, `scenedetect`, `faster-whisper` or `whisperx`, `demucs` (optional), `scikit-image`, Node deps for Remotion. Whisper model weights download from Hugging Face, so that host may also need allowlisting.
+Tooling status: see section 11. Result of probing Instagram from this sandbox: the site is reachable, but yt-dlp gets an "empty media response" without login cookies. So **upload the file**.
 
 ---
 
@@ -207,6 +207,36 @@ Tooling not yet installed in this environment (ffmpeg/ffprobe are present): `yt-
 Keep from the prompt as-is: frame-rule honesty, section 5 (linked animations), section 5B (emerges-from-another taxonomy, used in Stage 5), master timeline table, "10 things that make it premium", ranked uncertainty report.
 
 ---
+
+## 11. Environment status and gap audit (verified, not assumed)
+
+Installed and tested here (`scripts/setup.sh` rebuilds all of it; `scripts/smoke_test.py` re-checks it):
+
+| Need | Tool | Status |
+|---|---|---|
+| probe / cut / encode | ffmpeg 6.1, ffprobe, libx264/x265/ProRes | works |
+| scene cuts | PySceneDetect | works (found synthetic cuts at frames 30, 60) |
+| audio onsets / beats | librosa | works (onsets within 10 ms) |
+| word timestamps | faster-whisper (tiny model downloaded) | works; use larger model for real runs |
+| stem separation | demucs + CPU torch (weights host reachable) | installed |
+| tracking / flow | OpenCV | installed |
+| similarity | scikit-image SSIM, ffmpeg ssim/psnr, LPIPS (weights downloaded) | works |
+| OCR | rapidocr-onnxruntime | installed (tesseract unavailable: apt mirrors blocked) |
+| link download | yt-dlp | installed; Instagram needs login, so upload files |
+| render | Remotion 4 + GSAP, using Playwright Chromium | works (rendered a 1080x1920 H.264 clip) |
+
+Gaps, ranked by how much they hurt:
+
+1. **The analysis scripts do not exist yet.** Tools are proven; the pipeline in section 2 is still a design. Build order: Stage 1 (cuts) -> Stage 2 (audio+sync) -> Stage 4 (tracking+curve fit) -> compare harness.
+2. **No real reference video yet**, so nothing is calibrated. Thresholds in section 5 are defaults.
+3. **Ephemeral container.** `.venv`, `node_modules`, model caches vanish when the sandbox is reclaimed. Mitigation: `scripts/setup.sh` + `requirements.txt` are committed. Optional: save the setup as the environment's setup script (needs your approval).
+4. **Instagram source quality.** Reels are re-encoded (compression noise hurts tracking and SSIM), may be variable frame rate (normalize to constant fps first), and audio is re-encoded AAC. Treat sub-pixel and sub-frame values as noisy; prefer the original export if you have it.
+5. **No GPU.** Fine for short clips. Large Whisper models, RAFT optical flow and demucs on long videos will be slow; use Farneback and chunking.
+6. **Font ID is weak.** No reliable automated identifier. Plan: OCR + glyph crops, then render Google Fonts candidates (host reachable) and compare visually.
+7. **Hard-to-replicate looks.** 3D (Blender/C4D), fluid/particles and plugin looks have no automated recovery. Flag and approximate, or composite pre-rendered layers. Blender is not installed.
+8. **Remotion licensing.** Free for individuals and small teams; companies above the size threshold need a paid license. Check remotion.pro/license before commercial use.
+9. **Rights.** Music, footage, characters and logos from the reference cannot be reused. We replicate timing, easing, structure and layout.
+10. **Known minor issues:** PySceneDetect prints a deprecation warning for `get_frames()` (works); ffmpeg here has no libvmaf (SSIM/PSNR/LPIPS cover us); torch installed is a CUDA-tagged build, unused on CPU (extra disk only).
 
 ## 9. Study notes and learnings log
 
