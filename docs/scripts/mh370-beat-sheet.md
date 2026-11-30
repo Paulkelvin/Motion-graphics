@@ -1,3 +1,5 @@
+> **Superseded** by `docs/projects/mh370/` (60-second version with creative bible and image prompts). Kept for reference.
+
 # Beat sheet: Flight MH370 (vertical explainer in the ref1 style)
 
 Planned length **76 s (2271 frames at 30 fps)**, **174 words** of narration, **21 beats**, 9:16 (720x1280 or 1080x1920).
