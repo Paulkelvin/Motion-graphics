@@ -78,6 +78,21 @@ Each entry: frames, technique, what makes it feel designed, how to rebuild in Re
 page-curl, bloom) or *motion-driven* (whip, push-up, slide). Transitions are 4-16 frames, never longer than ~0.55 s. The same iris recipe appears twice
 and the vertical push-up twice, so the transitions work as a small **reusable kit** rather than 20 one-offs.
 
+
+## 4b. In-screen animations ("something happening inside something") - read from frames, NOT yet measured numerically
+The reference repeatedly puts animated interfaces on a monitor or TV that sits inside the photograph (screen replacement). Frame ranges are +/-3 f.
+| # | Frames | What happens on the screen |
+|---|---|---|
+| S1 | 80-146 | Rockstar-style loading screen: logo blurs in (f80-86), a red progress bar fills with a percentage readout, a code-text panel sits on the left, a diagonal glass sheen sweeps across the screen (~f98) |
+| S2 | 756-804 | The same loading screen again, brighter, bar reaching ~95 % |
+| S3 | 804-812 | A new page folds/unrolls in from the right edge and replaces the screen |
+| S4 | 812-892 | Forum page: green avatar tile, lines of text, highlighted links; mostly still with a slight settle |
+| S5 | 889-899 | Page peel to a dark screen (measured as T17b) |
+| S6 | 900-916 | A grid of thumbnails pops in, tile by tile (staggered) |
+| S7 | 916-948 | The grid blurs, a number appears ("9"), then "90+ CLIPS" pops in with scale/blur while the TV shrinks as the camera pulls back |
+| S8 | 1218-1235 | A retro TV shows the previous scene on its screen (picture in picture); a cursor clicks at f1235 |
+How to build: draw the interface in HTML/CSS (bars, counters, grids, text), warp it onto the monitor with a 4-corner perspective transform (matrix3d), then add the glass look (glow, reflection, moire, sheen sweep). Folds/peels are approximated with CSS 3D folds or a shader.
+
 ## 5. Camera and depth (MEASURED per shot, zoom/pan as % per second; + = push-in)
 - Many shots are **almost static** (|zoom| < 2 %/s, flow < 0.3 %/frame): 9 of 22 measured shots (shots under 1 s were skipped). The motion is in the transitions.
 - Deliberate moves: push-in +16 %/s (f38-74), **document zoom-in +12.8 %/s (f1132-1207)**, slow drift down -5 to -10 %w/s on f273-310 and f324-409,
