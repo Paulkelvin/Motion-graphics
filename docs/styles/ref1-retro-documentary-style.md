@@ -17,12 +17,16 @@ finish. Every scene is a new image; the energy comes from **transitions that are
 hooded-silhouette matte, circle iris, vertical push, light bloom, page curl) rather than from camera work inside the shots.
 It ends with a retro CRT-TV sign-off card with a green call-to-action pill.
 
+> **Read first:** the transition-level numbers (exact frames, curves, cadence, verified rebuild) are in `ref1-transition-mechanics.md`. Where the two disagree, the mechanics document is the later and more careful one.
+
 ## 2. Pacing (MEASURED, n = 27 shots, 26 scene changes)
 - 27 shots in 45.93 s: **mean 1.70 s, median 1.53 s**, range 0.27 s to 5.67 s; **0.57 scene changes per second**.
 - Rhythm is irregular on purpose: a burst of 0.3-0.8 s shots during the "reveal/escalation" (f141-200), then 1.2-2.5 s holds
   while the voice explains, one long hold of **4.5 s** (f713-846, the Fire TV sequence) and a **5.7 s** end card.
 - About **6 of 26** changes are one-frame hard cuts (f75, f360, f713, f953, f1050, f1208; VISUAL, the detector also flags f30, f177, f311 as single-step but those are the start of a blur/flash transition). The other ~20 are **designed transitions of 4-17 frames**.
 - Opening hook: the first scene change is at **f30 (1.0 s)**; the whole opening line ("One teenager hacked GTA 6...") is covered by 3 scenes.
+
+- **Frame cadence (MEASURED):** frames 0-545 and 1026-1049 play at **20 fps** (every frame with f mod 3 = 1 repeats the previous one); the rest is true 30 fps. This stepped feel is part of the look.
 
 ## 3. Narration and captions
 - Voice (MEASURED): 103 words, **2.26 words/s (~136 wpm)**, median 0.36 s word-to-word, 12 pauses > 0.45 s (longest 0.82 s at 4.52 s).
@@ -46,16 +50,16 @@ Each entry: frames, technique, what makes it feel designed, how to rebuild in Re
 
 | # | Frames | Technique | Notes / how to rebuild |
 |---|---|---|---|
-| T1 | 29-36 (7 f) | **Radial zoom-blur whip with red tint** from the building into the hotel room | out-scene scales up and blurs (sharpness drops from ~300 to ~22, zoom +4.5 %/frame MEASURED), red overlay at ~60 % peak, in-scene starts blurred and settles; rebuild: two layers, `scale` + CSS blur + red `mix-blend` overlay, same bezier on both |
+| T1 | 29-36 (7 f) | **Scale-through match cut with a red hit**: the camera dives into the lit window of the building and the glow becomes the monitor in the room (see mechanics doc) | out-scene scales up and blurs (sharpness drops from ~300 to ~22, zoom +4.5 %/frame MEASURED), red overlay at ~60 % peak, in-scene starts blurred and settles; rebuild: two layers, `scale` + CSS blur + red `mix-blend` overlay, same bezier on both |
 | T2 | 36-44 | **Push-in + pop-up arrow** | camera pushes ~16 %/s (MEASURED f38-74), white arrow pops on the monitor |
 | T3 | 75 | **Hard cut** wide room -> POV hands | nearest audio hit is 159 ms after the cut, nearest word start 200 ms before it |
 | T4 | 141-158 (~17 f) | **Silhouette matte wipe**: a white hooded-figure shape grows from the bottom edge until it fills the frame, then fades to reveal the next image | figure = mask; solid white while growing (~15 f), then ~6 f cross-fade to the crowd scene. Rebuild: SVG silhouette path scaled from bottom-centre as a `clip-path`/mask, white fill, then opacity fade |
 | T5 | 168-176 | **Cross-dissolve + slow push** crowd | soft; subject stays centred |
 | T6 | 181-184 | **Ghost silhouette pulse** | translucent white copy of the subject silhouette flashes ~4 f to point at him |
 | T7 | 201-207 (7 f) | **Face-card slide-in with red connector lines** | mugshot card enters from top-right, red outline + lines drawn to the subject, mono labels (Name / Group / Age) with a red highlight row |
-| T8 | 267-279 (12 f) | **Vertical push-up**: next scene rises from the bottom over the crowd while the face card exits up | whole-frame translate Y with ease-out; date card rides on the new layer |
+| T8 | 266-280 (14 f) | **Vertical cover push**: next scene rises from the bottom over the crowd, which only drifts up ~15 % as fast (parallax; MEASURED) | incoming layer translate Y with strong ease-out (seam 0.87 -> 0.05); see mechanics doc for the 10/50/90 % frames |
 | T9 | 309-317 | **Red flash / glow burst** into a desaturated laptop shot; f324 colour -> **black and white** | red overlay peaks f311, 4-6 f decay; desaturate = grade change on the layer |
-| T10 | 360-366 (6 f) | **Hard cut + focus pull** (blur -> sharp) as captions begin | close-up starts defocused, sharpens over ~6 f; first caption word on f360 |
+| T10 | 360 | **Hard cut** to a close-up as the first caption word appears | (an earlier note called this a focus pull; the numbers do not support it: sharpness is 208 on the first frame and stays 208-217) |
 | T11 | 404-412 (8 f) | **Lateral slide / whip** between two shots of the same man | horizontal translate of both layers with motion blur |
 | T12 | 444-450 (6 f) | **Circle iris wipe from the top** reveals the hotel room; red glow ring on the subject | circle radius grows from top-centre (clip-path circle), glow ring is a radial gradient |
 | T13 | 498-506 | **Object passes the lens** (officer sweeps across) hides the cut into the door scene | foreground figure moves across with blur |
@@ -64,7 +68,7 @@ Each entry: frames, technique, what makes it feel designed, how to rebuild in Re
 | T16 | 711-713 | **Tilt / hard cut** to the Fire TV shot, held 4.5 s | the long hold is the breathing space of the video |
 | T17 | 889-899 (10 f) | **Page-curl / peel** of the on-screen UI into the "90+ CLIPS" grid | 3D curl of the TV content; rebuild with a CSS 3D rotation + gradient shade, or a simple wipe + shadow |
 | T18 | 953 | **Hard cut** to a sunset gradient scene (blurred first frames, text lines then sharpen in) | |
-| T19 | 1026-1032 | **Fast pull-back whip** (zoom -62 %/s MEASURED) into the close-up, motion blur | |
+| T19 | 1024-1036 | **Continuous move across a matching object** (car pillar): sunset window view pulls away, the woman enters; a 7 % zoom-out, mild blur (MEASURED) | |
 | T20 | 1050 | **Hard cut to black grunge texture** (hits a low boom, 4 ms) | text builds line by line |
 | T21 | 1132-1148 (16 f) | **Vertical push-up of a news document** over the text, then slow zoom-in (+12.8 %/s) and a **hand-drawn red circle** around the date | circle is drawn on (stroke trim), ~12 f |
 | T22 | 1208 | **Hard cut, white page -> dark amber** (lands on a low boom, -3 ms; the word starts 293 ms later), then the retro TV rises in | the only change where picture and sound hit on the same frame |
