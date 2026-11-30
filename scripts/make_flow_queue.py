@@ -42,7 +42,12 @@ V = {
 "N2-06":"Dust floats slowly through the cold light beam from the monitor; the beam shimmers slightly. Camera static. No cuts, no text.",
 }
 order = ["S0"] + [k for k in S if k != "S0"]
-q = [dict(order=i + 1, id=k, kind="image", aspect="9:16", variants=4, reference_image="S0" if k != "S0" else None, prompt=H + S[k], save_as=f"{k}.png") for i, k in enumerate(order)]
+REF = {  # reference images to attach (earlier results), so objects and places look the same across shots
+    "N1-01": ["S0"], "N1-04": ["S0", "N1-01"],                       # same widebody aircraft
+    "N2-02": ["S0", "N2-01"], "N2-03": ["S0", "N2-01"], "N2-04": ["S0", "N2-01"], "N2-05": ["S0", "N2-01"], "N2-06": ["S0", "N2-01"],   # same control room
+    "N3-04": ["S0", "N3-03"], "N3-05": ["S0", "N3-03"],             # same chart, table and lamp
+}
+q = [dict(order=i + 1, id=k, kind="image", aspect="9:16", variants=4, reference_images=([] if k == "S0" else REF.get(k, ["S0"])), prompt=H + S[k], save_as=f"{k}.png") for i, k in enumerate(order)]
 n = len(q)
 for j, (k, p) in enumerate(V.items(), 1):
     q.append(dict(order=n + j, id=f"{k}_video", kind="image_to_video", source_image=f"{k}.png", model="Veo 3.1 Fast", duration_seconds=8, aspect="9:16", credits_each=20, prompt=p, save_as=f"{k}_veo.mp4"))
