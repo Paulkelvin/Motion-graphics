@@ -284,6 +284,12 @@ the pipeline, rebuilds the clip from the recovered spec, and compares rebuild vs
 
 Append here as we learn. One line per finding: date, source video, observation, reusable rule.
 
+- 2026-11 (ref1, real footage): a threshold detector tuned on clean test clips missed ~20 of 26 scene changes on grainy footage; use content-change over +/-4 frames with peak prominence, then confirm by eye (`manual_cuts.json`).
+- 2026-11 (ref1): **check frame cadence first.** Parts of a 30 fps file can be 20 fps (every third frame repeated) or stepped in 3-frame holds; fits and rebuilds must respect it. Repeats were all on f mod 3 = 1.
+- 2026-11 (ref1): automatic technique labels are not reliable on real footage (21 of 26 flagged for review); name techniques from every-frame strips, then measure the mechanism (mask area, seam position, tint, blur) and verify by replaying it in a kit.
+- 2026-11 (ref1): looking at frames misled me three times (a "focus pull", a "whip", "one strip"); the numbers corrected each. Measure before writing a claim down.
+- 2026-11 (ref1): Laplacian sharpness, optical-flow zoom and phase-correlation pan are unreliable under heavy blur/occlusion; use area, edge position and colour statistics instead.
+- 2026-11: verification pattern that works: replay measured per-frame series on neutral plates, re-measure with the same code, compare series (8/8 within 8% RMSE). Run `scripts/selftest.sh` (17/17) and `scripts/verify_kit.py` after any change to `va/`.
 - 2026-11: ground-truth clip (Remotion) used to calibrate: spring zeta/omega and bezier curves are recoverable to within a few %; fade-ins must not be read as scale pops; tails of ease-outs are unobservable.
 
 ## 10. Open questions
