@@ -55,3 +55,8 @@ Files in this folder: `00-plan.md` (this), `01-creative-bible.md` (look, texture
 1. Say yes to the **concept and the 15-beat script** (or tell me what to change).
 2. Start **Chunk 1 images** in Flow (see `03-chunk1-prompts.md`); generate **S0 first**.
 3. When you are ready for the voice, I will open a **secure credential form** for the ElevenLabs key (host `api.elevenlabs.io`). Please do not paste the key into chat.
+
+## 7. Decisions (latest)
+- **Texture preset: `newsprint`** (`va/texture.py::apply_v3`), the dot mesh matched to the reference, added in code on top of clean images.
+- **Stills vs video:** in the reference, shots with people are real video (faces change expression and heads turn, checked frame by frame); objects, documents, screens and graphics are stills/graphics animated After Effects-style. **Our film has no faces**, so we use **stills + 2.5D camera + code graphics** for almost everything. Flow image-to-video is optional, for at most 3-5 shots where life matters (takeoff, shoreline, water).
+- **All image prompts are written self-contained** (the style sentence is inside every prompt), brighter and softer than the first batch, with no baked grain.
