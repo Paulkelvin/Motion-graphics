@@ -38,6 +38,18 @@ We watch the story through a flight tracker that loses its subject: **everything
 
 **Measured texture signature of the reference (and reproduced in `va/texture.py`):** a **square halftone dot grid**, pitch **3.65 px on a 720 px frame** (0.5 % of the width; 5.5 px at 1080), rotated about **-13.7 degrees** (peaks at 166 and 75 degrees), amplitude about **6.6 grey levels** (3.3 in dark scenes, 8.5 on faces/warm mid-tones), present on every photographic frame, absent on graphic frames (the end card). **Blacks are lifted and tinted** (darkest 10 % of pixels: R12 G17 B22 in cool scenes, R18 G11 B9 in warm scenes, neutral R20 G20 B20 on the grunge frame), never pure black. Our overlay measures pitch 3.64 px at 166/76 degrees. The texture is added in code on top of clean pictures, so generated images should be clean (no baked-in grain).
 
+
+### Texture, deeper study of the reference (added after a second, fuller pass)
+Measured on ref1:
+- **The dot screen is a screen-fixed overlay.** At f410-445 the picture pans ~15 %/s while the dot grid keeps the same phase (99-103 degrees, amplitude ~10); at f720-760 phase 81 degrees, amplitude 8-9. It is present on nearly every photographic frame (amplitude 2-10, strongest on faces and warm mid-tones) and absent on the retro-TV end card and on pure-white flash frames.
+- **Large-scale mottle:** in flat areas the texture energy is **3-5 grey levels at 16-64 px**, against ~3 at 1-2 px (fine grain) and under 1 at 4-8 px. That cloudy unevenness is a large part of the "printed/paper" feel.
+- **Black grunge frame (f1050-1130):** woven, cloth-like grain (2.9-3.5 grey levels at 8-32 px) with sparse white specks.
+- **Lifted, tinted blacks** (see above).
+- **Not in the reference:** paper fibres, creases and folds on the photographs. These are **our additions** for a stronger paper look, not copies.
+- **Not reliably measured:** dust-speck frequency (my detector also counted halftone dots) and how fast the fine grain changes frame to frame.
+
+Presets in `va/texture.py` (`apply_v2`): `reference` (matches the measurements), `paper` (stronger: more mottle, fibres, dust, one crease, cream cast, worn edges), `heavy` (strongest). Layers are static where the reference's are (dot grid, fibres, mottle) and re-randomised every 2 frames for dust, to keep the 20 fps feel.
+
 ## 4. Motion language: what every move means
 We keep the reference's measured moves where they fit and add new ones that belong to *this* story. Each has a reason; if a move has no reason it is cut.
 
