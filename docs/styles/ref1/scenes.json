@@ -1,0 +1,217 @@
+{
+ "params": {
+  "k": 4,
+  "height": 14.0,
+  "prominence": 8.0
+ },
+ "scene_changes": [
+  {
+   "frame": 30,
+   "far": 62.38839340209961,
+   "step": 65.79786682128906,
+   "spread": 1.0546491620198495,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 38,
+   "far": 57.53397750854492,
+   "step": 37.49106979370117,
+   "spread": 0.6516335462489624,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 75,
+   "far": 41.62326431274414,
+   "step": 41.75992202758789,
+   "spread": 1.0032832051281935,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 141,
+   "far": 84.28943634033203,
+   "step": 23.908729553222656,
+   "spread": 0.2836503670126272,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 158,
+   "far": 130.31968688964844,
+   "step": 37.511905670166016,
+   "spread": 0.2878452716198604,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 168,
+   "far": 16.016864776611328,
+   "step": 4.614087104797363,
+   "spread": 0.0,
+   "source": "manual",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 177,
+   "far": 14.249256134033203,
+   "step": 12.434523582458496,
+   "spread": 0.8726436991163093,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 201,
+   "far": 23.047866821289062,
+   "step": 5.759176731109619,
+   "spread": 0.24987894870122776,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 273,
+   "far": 34.183284759521484,
+   "step": 14.225446701049805,
+   "spread": 0.4161521281856162,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 311,
+   "far": 27.50421714782715,
+   "step": 22.213788986206055,
+   "spread": 0.8076502911103928,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 324,
+   "far": 18.35887908935547,
+   "step": 7.577877044677734,
+   "spread": 0.0,
+   "source": "manual",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 360,
+   "far": 32.246280670166016,
+   "step": 31.180307388305664,
+   "spread": 0.9669427524754326,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 410,
+   "far": 41.20188522338867,
+   "step": 26.8980655670166,
+   "spread": 0.6528357967403793,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 448,
+   "far": 37.355159759521484,
+   "step": 13.813739776611328,
+   "spread": 0.3697946914305549,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 500,
+   "far": 39.402034759521484,
+   "step": 16.536211013793945,
+   "spread": 0.41967911339395936,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 546,
+   "far": 37.39955520629883,
+   "step": 12.442212104797363,
+   "spread": 0.3326834246066608,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 605,
+   "far": 15.981398582458496,
+   "step": 3.916914701461792,
+   "spread": 0.24509211013365728,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 661,
+   "far": 33.41741180419922,
+   "step": 9.08134937286377,
+   "spread": 0.27175501879300573,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 713,
+   "far": 55.013145446777344,
+   "step": 45.67311477661133,
+   "spread": 0.8302218389020846,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 847,
+   "far": 15.34052562713623,
+   "step": 4.199156761169434,
+   "spread": 0.27372965328785365,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 893,
+   "far": 25.561508178710938,
+   "step": 10.265872955322266,
+   "spread": 0.4016145246027487,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 953,
+   "far": 80.31671905517578,
+   "step": 69.8373031616211,
+   "spread": 0.8695238548482593,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 1026,
+   "far": 52.30754089355469,
+   "step": 25.753719329833984,
+   "spread": 0.49235194180209196,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 1050,
+   "far": 58.48263931274414,
+   "step": 59.79737091064453,
+   "spread": 1.0224807158731273,
+   "source": "detector",
+   "kind": "hard cut"
+  },
+  {
+   "frame": 1132,
+   "far": 121.14012908935547,
+   "step": 31.768848419189453,
+   "spread": 0.2622487581778627,
+   "source": "detector",
+   "kind": "gradual (dissolve / zoom / blur / flash)"
+  },
+  {
+   "frame": 1208,
+   "far": 159.82391357421875,
+   "step": 162.9012908935547,
+   "spread": 1.0192547989253615,
+   "source": "detector",
+   "kind": "hard cut"
+  }
+ ]
+}

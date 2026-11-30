@@ -24,9 +24,10 @@ c = jload(d / "cuts.json")
 check("hard cut at 45", c["hard_cuts"] == [45], str(c["hard_cuts"]))
 check("dissolve window 65-75", [(x["start"], x["end"]) for x in c["soft_candidates"]] == [(65, 75)], str(c["soft_candidates"]))
 tr = jload(d / "transitions.json")
-top = {t["label"]: t["technique_ranked"][0]["technique"] for t in tr}
-check("classifier: hard cut", top.get("hard-cut@45") == "hard cut", str(top))
-check("classifier: dissolve", top.get("soft@65-75", "").startswith("dissolve"), str(top))
+def top_at(lo, hi):
+    return [t["technique_ranked"][0]["technique"] for t in tr if t["technique_ranked"] and t["window"][0] <= hi and t["window"][1] >= lo]
+check("classifier: hard cut at 45", "hard cut" in top_at(45, 45), str(top_at(45, 45)))
+check("classifier: dissolve 65-75", any(x.startswith("dissolve") for x in top_at(65, 75)), str(top_at(65, 75)))
 
 # audio hits
 a = jload(d / "audio.json")

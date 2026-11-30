@@ -20,7 +20,7 @@ def _scenes(vid):
     diss = []
     for t in tr:
         top = t["technique_ranked"][0] if t["technique_ranked"] else None
-        if t["kind"] != "hard" and top and top["technique"].startswith("dissolve") and top["score"] >= 0.5:
+        if t["kind"] in ("soft-candidate", "manual") and top and top["technique"].startswith("dissolve") and top["score"] >= 0.5:
             be = (t.get("blend_easing") or [None])[0]
             ws, we = (be["start"], be["end"]) if be else (t["window"][0], t["window"][1])
             diss.append(dict(start=ws, end=we, ease=be))

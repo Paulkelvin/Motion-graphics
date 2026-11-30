@@ -89,10 +89,23 @@ def analyse_window(vid, s, e, a_idx=None, b_idx=None, max_w=360, label=""):
     return res
 
 
-def run(vid, windows=None, use_soft=True):
+def run(vid, windows=None, use_soft=True, use_scenes=True):
     d = adir(vid)
     c = jload(d / "cuts.json")
     out = []
+    sp = d / "scenes.json"
+    if sp.exists() and use_scenes:   # busy footage: analyse a window around every detected scene change
+        m = meta(vid)
+        for o in jload(sp)["scene_changes"]:
+            f = o["frame"]
+            if o["kind"].startswith("hard"):   # one-frame jump: compare the frame before with the frame after, nothing else
+                r = analyse_window(vid, f - 1, f, a_idx=f - 1, b_idx=f, label=f"hard-cut@{f}")
+            else:
+                a, b = max(0, f - 8), min(m["frames"] - 1, f + 8)
+                r = analyse_window(vid, f - 5, f + 5, a_idx=a, b_idx=b, label=f"scene@{f}")
+            r["kind"] = "scene-change"; r["detector_kind"] = o["kind"]; r["frame"] = f
+            out.append(r)
+        c = dict(c, hard_cuts=[])
     for k, cf in enumerate(c["hard_cuts"]):
         out.append(analyse_window(vid, cf - 1, cf, a_idx=cf - 1, b_idx=cf, label=f"hard-cut@{cf}"))
         out[-1]["kind"] = "hard"

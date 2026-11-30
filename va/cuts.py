@@ -1,6 +1,6 @@
 """Stage 1: hard cuts, soft-transition candidates, shots, contact sheet."""
 import cv2, numpy as np
-from .common import adir, jdump, meta, read_frames, hexcolor
+from .common import adir, jdump, jload, meta, read_frames, hexcolor
 from . import signals
 
 
@@ -63,8 +63,9 @@ def run(vid, **kw):
     res = dict(fps=m["fps"], hard_cuts=cuts, soft_candidates=soft, shots=shots,
                stats=dict(n_shots=len(shots), mean_shot_frames=float(lens.mean()), median_shot_frames=float(np.median(lens)),
                           min=int(lens.min()), max=int(lens.max())))
+    res["scene_shots"] = scene_shots(vid)
     jdump(res, d / "cuts.json")
-    contact_sheet(vid, shots)
+    contact_sheet(vid, res["scene_shots"] if len(res["scene_shots"]) > len(shots) else shots)
     return res
 
 
@@ -108,3 +109,63 @@ def dump_frames(vid, start, end, step=1, width=360, cols=6):
     out = d / f"frames_{start}_{end}.jpg"
     cv2.imwrite(str(out), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 88])
     return str(out)
+
+
+def thumbs(vid, w=28, h=48, force=False):
+    """Small colour thumbnails of every frame (cached). Robust to grain, flicker and slow camera moves."""
+    d = adir(vid)
+    p = d / "thumbs.npy"
+    if p.exists() and not force:
+        return np.load(p)
+    arr = [cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA) for _, f in read_frames(d / "source.mp4")]
+    arr = np.array(arr, np.uint8)
+    np.save(p, arr)
+    return arr
+
+
+def detect_scenes(vid, k=4, height=14.0, prominence=8.0, min_gap=6):
+    """Content-change detector for busy footage (grain, flicker, slow push-ins). far(i) = how different frame i+k is from i-k;
+    scene changes are prominent peaks of that signal, refined to the single biggest frame step nearby. Optional
+    analysis/<id>/manual_cuts.json {"add":[frames],"remove":[frames]} merges changes confirmed or rejected by eye."""
+    from scipy.signal import find_peaks
+    T = thumbs(vid).astype(np.float32)
+    n = len(T)
+    far = np.zeros(n)
+    far[k:n - k] = np.abs(T[2 * k:] - T[:n - 2 * k]).mean(axis=(1, 2, 3))
+    step = np.zeros(n)
+    step[1:] = np.abs(T[1:] - T[:-1]).mean(axis=(1, 2, 3))
+    pk, _ = find_peaks(far, height=height, prominence=prominence, distance=min_gap)
+    out = []
+    for i in pk:
+        lo, hi = max(1, i - k), min(n - 1, i + k)
+        c = int(lo + np.argmax(step[lo:hi + 1]))
+        spread = float(step[c] / max(far[i], 1e-6))
+        out.append(dict(frame=c, far=float(far[i]), step=float(step[c]), spread=spread, source="detector"))
+    mp = adir(vid) / "manual_cuts.json"
+    if mp.exists():
+        m = jload(mp)
+        out = [o for o in out if not any(abs(o["frame"] - r) <= 3 for r in m.get("remove", []))]
+        for f in m.get("add", []):
+            if not any(abs(o["frame"] - f) <= 3 for o in out):
+                out.append(dict(frame=int(f), far=float(far[min(f, n - 1)]), step=float(step[min(f, n - 1)]), spread=0.0, source="manual"))
+    out.sort(key=lambda o: o["frame"])
+    merged = []
+    for o in out:   # refinement can land two peaks on neighbouring frames: keep the stronger, prefer a manual confirmation
+        if merged and o["frame"] - merged[-1]["frame"] < min_gap:
+            if o["source"] == "manual" or (merged[-1]["source"] != "manual" and o["far"] > merged[-1]["far"]):
+                merged[-1] = o
+            continue
+        merged.append(o)
+    out = merged
+    for o in out:
+        o["kind"] = "hard cut" if o["spread"] > 0.75 else "gradual (dissolve / zoom / blur / flash)"
+    jdump(dict(params=dict(k=k, height=height, prominence=prominence), scene_changes=out), adir(vid) / "scenes.json")
+    return out
+
+
+def scene_shots(vid):
+    m = meta(vid)
+    ch = [o["frame"] for o in detect_scenes(vid)]
+    b = [0] + ch + [m["frames"]]
+    return [dict(id=k + 1, start=b[k], end=b[k + 1] - 1, frames=b[k + 1] - b[k], seconds=(b[k + 1] - b[k]) / m["fps"])
+            for k in range(len(b) - 1)]

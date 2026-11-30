@@ -29,7 +29,8 @@ def run(vid, ocr=True, ocr_every=4):
     global _ocr
     d = adir(vid)
     m = meta(vid)
-    shots = jload(d / "cuts.json")["shots"]
+    cj = jload(d / "cuts.json")
+    shots = cj.get("scene_shots") or cj["shots"]
     frames = {}
     for i, f in read_frames(d / "source.mp4", 720):
         frames[i] = f
