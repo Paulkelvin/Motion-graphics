@@ -50,6 +50,10 @@ Measured on ref1:
 
 Presets in `va/texture.py` (`apply_v2`): `reference` (matches the measurements), `paper` (stronger: more mottle, fibres, dust, one crease, cream cast, worn edges), `heavy` (strongest). Layers are static where the reference's are (dot grid, fibres, mottle) and re-randomised every 2 frames for dust, to keep the 20 fps feel.
 
+
+### Texture v3 (replaces v2's cloudy mottle, which looked dirty)
+The reference's dot mesh is **crisp and strong even on dark frames**: fundamental amplitude about **7.5 % of local brightness** (range 5.4-10 %), as dark dots at cell centres, rotated -13.7 degrees, pitch 3.65 px at 720 wide, fixed to the screen. Our plates are much darker than the reference's frames (mean brightness about 35 vs 60-120), so the mesh uses a brightness floor to stay visible. Presets in `va/texture.py::apply_v3`: `ref_match` (matches the measurements), `print`, `newsprint` (strongest; closest visual match on dark plates). Cloudy mottle is kept small (1-3 grey levels).
+
 ## 4. Motion language: what every move means
 We keep the reference's measured moves where they fit and add new ones that belong to *this* story. Each has a reason; if a move has no reason it is cut.
 

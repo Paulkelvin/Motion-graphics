@@ -134,3 +134,40 @@ def apply_v2(img_bgr, preset="paper", frame=0, seed=0, **over):
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); r = np.hypot((xx - w / 2) / (w / 2), (yy - h / 2) / (h / 2)) / np.sqrt(2)
     im = im * (1 - p["vignette"] * np.clip(r, 0, 1) ** 2)[..., None]
     return np.clip(im, 0, 255).astype(np.uint8)
+
+
+# ======================================================================================================================
+# v3: matched to the reference's measured dot mesh. The mesh is MULTIPLICATIVE: peak-to-peak ~9 % of local brightness on warm/bright
+# areas (f720 8.8 %, f372 9.3 %, f430 9.6 %) and ~6.5 % on dark cool areas (f84), a near-cosine profile with dark dots at cell centres.
+# ======================================================================================================================
+V3 = {
+    # mesh_frac: dot amplitude as a fraction of local brightness (reference: 0.054-0.10, mean ~0.075); mesh_floor: brightness floor in grey levels so the
+    # mesh stays visible on plates darker than the reference's (ours average ~35, the reference's 60-120)
+    "ref_match": dict(mesh_frac=0.075, mesh_floor=62, grain=3.2, mottle=(0.0, 1.0, 1.6), lift=(20, 16, 11), vignette=0.40, specks=10, fibres=0.0, cream=0.0),
+    "print":     dict(mesh_frac=0.095, mesh_floor=78, grain=3.8, mottle=(0.0, 1.4, 2.4), lift=(24, 19, 13), vignette=0.45, specks=26, fibres=2.2, cream=0.10),
+    "newsprint": dict(mesh_frac=0.120, mesh_floor=95, grain=4.4, mottle=(0.0, 1.8, 3.0), lift=(28, 23, 16), vignette=0.48, specks=48, fibres=3.6, cream=0.18),
+}
+
+
+def apply_v3(img_bgr, preset="print", frame=0, seed=0, **over):
+    p = dict(V3[preset]); p.update(over)
+    h, w = img_bgr.shape[:2]
+    im = img_bgr.astype(np.float32)
+    lift = np.array(p["lift"], np.float32); im = lift + im * (1 - lift / 255.0)
+    if p["cream"]:
+        paper = np.array([188, 218, 238], np.float32) / 255.0
+        im = im * (1 - p["cream"]) + p["cream"] * (im * paper * 1.18 + 12)
+    lum = cv2.cvtColor(np.clip(im, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+    # multiplicative dot mesh (half peak-to-peak as amplitude), stronger on brighter areas
+    pat = halftone_pattern(h, w)                                           # -1..1, rotated square lattice, pitch scales with width
+    Lg = lum * 255.0
+    amp = p["mesh_frac"] * np.maximum(cv2.GaussianBlur(Lg, (0, 0), 6), p["mesh_floor"])   # grey levels, follows local brightness above the floor
+    im = im + (amp * pat)[..., None]
+    L = np.zeros((h, w), np.float32)
+    L += mottle(h, w, p["mottle"], seed + 1) + fibres(h, w, p["fibres"], seed + 2)
+    L += np.random.default_rng(seed * 31 + frame).normal(0, p["grain"], (h, w)).astype(np.float32)
+    L += specks_layer(h, w, p["specks"], frame, seed + 3)
+    im = im + L[..., None]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); r = np.hypot((xx - w / 2) / (w / 2), (yy - h / 2) / (h / 2)) / np.sqrt(2)
+    im = im * (1 - p["vignette"] * np.clip(r, 0, 1) ** 2)[..., None]
+    return np.clip(im, 0, 255).astype(np.uint8)
