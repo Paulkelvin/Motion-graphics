@@ -36,6 +36,8 @@ We watch the story through a flight tracker that loses its subject: **everything
   | Light leaks | none | **new:** one amber leak at N9 only |
   Cadence: **20 fps** (every third frame repeats, measured on the reference) for N1-N4, **30 fps** after, so the film "wakes up" when the clue appears.
 
+**Measured texture signature of the reference (and reproduced in `va/texture.py`):** a **square halftone dot grid**, pitch **3.65 px on a 720 px frame** (0.5 % of the width; 5.5 px at 1080), rotated about **-13.7 degrees** (peaks at 166 and 75 degrees), amplitude about **6.6 grey levels** (3.3 in dark scenes, 8.5 on faces/warm mid-tones), present on every photographic frame, absent on graphic frames (the end card). **Blacks are lifted and tinted** (darkest 10 % of pixels: R12 G17 B22 in cool scenes, R18 G11 B9 in warm scenes, neutral R20 G20 B20 on the grunge frame), never pure black. Our overlay measures pitch 3.64 px at 166/76 degrees. The texture is added in code on top of clean pictures, so generated images should be clean (no baked-in grain).
+
 ## 4. Motion language: what every move means
 We keep the reference's measured moves where they fit and add new ones that belong to *this* story. Each has a reason; if a move has no reason it is cut.
 
