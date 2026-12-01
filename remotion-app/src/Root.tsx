@@ -6,6 +6,7 @@ import type {Spec} from './types';
 import {Kit, KIT_FRAMES} from './Kit';
 import {Chunk1, C1_FRAMES} from './chunk1/Chunk1';
 import {Chunk1B, C1B_FRAMES} from './chunk1/Chunk1b';
+import {Chunk1C, C1C_FRAMES} from './chunk1/Chunk1c';
 
 const empty: Spec = {meta: {fps: 30, width: 1080, height: 1920, durationInFrames: 30}, scenes: [], elements: []};
 
@@ -14,6 +15,7 @@ export const Root: React.FC = () => (
     <Composition id="GroundTruth" component={GroundTruth} durationInFrames={105} fps={30} width={1080} height={1920} />
     <Composition id="Chunk1" component={Chunk1} durationInFrames={C1_FRAMES} fps={30} width={720} height={1280} />
     <Composition id="Chunk1B" component={Chunk1B} durationInFrames={C1B_FRAMES} fps={30} width={720} height={1280} />
+    <Composition id="Chunk1C" component={Chunk1C} durationInFrames={C1C_FRAMES} fps={30} width={720} height={1280} />
     <Composition id="KitDemo" component={Kit} durationInFrames={KIT_FRAMES} fps={30} width={720} height={1280} />
     <Composition id="StyleDriven" component={StyleDriven} durationInFrames={30} fps={30} width={1080} height={1920}
       defaultProps={empty}

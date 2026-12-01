@@ -29,7 +29,7 @@ export const Plate: React.FC<{src: string; s0?: number; s1?: number; dur: number
 
 // ---------------------------------------------------------------- split-flap board
 export const rnd = (seed: number) => { let x = seed * 9301 + 49297; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; };
-export const Cell: React.FC<{target: string; start: number; charset: string; flips: number; w: number; h: number; seed: number; frame: number}> = ({target, start, charset, flips, w, h, seed, frame}) => {
+export const Cell: React.FC<{target: string; start: number; charset: string; flips: number; w: number; h: number; seed: number; frame: number; gap?: number}> = ({target, start, charset, flips, w, h, seed, frame, gap = 5}) => {
   const R = rnd(seed), seq = [' ']; for (let i = 0; i < flips - 1; i++) seq.push(charset[Math.floor(R() * charset.length)]); seq.push(target);
   const FL = 5, t = frame - start, i = Math.max(0, Math.min(flips - 1, Math.floor(t / FL))), p = t < 0 ? 0 : t >= flips * FL ? 1 : (t % FL) / FL;
   const done = t >= flips * FL, prev = t < 0 ? ' ' : seq[i], next = t < 0 ? ' ' : done ? target : seq[i + 1];
@@ -37,7 +37,7 @@ export const Cell: React.FC<{target: string; start: number; charset: string; fli
   const flap = (c: string, top: boolean, rot: number) => (<div style={{position: 'absolute', left: 0, top: top ? 0 : h / 2, width: w, height: h / 2, background: '#17140f', transformOrigin: top ? '50% 100%' : '50% 0%', transform: `rotateX(${rot}deg)`, backfaceVisibility: 'hidden', boxShadow: 'inset 0 0 6px #000'}}>{half(c, top)}</div>);
   const moving = !done && t >= 0;
   return (
-    <div style={{position: 'relative', width: w, height: h, perspective: 420, marginRight: 5}}>
+    <div style={{position: 'relative', width: w, height: h, perspective: 420, marginRight: gap}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h / 2, background: '#17140f'}}>{half(moving ? next : done ? target : ' ', true)}</div>
       <div style={{position: 'absolute', left: 0, top: h / 2, width: w, height: h / 2, background: '#120f0b'}}>{half(moving ? prev : done ? target : ' ', false)}</div>
       {moving && p < 0.5 && flap(prev, true, -90 * (p / 0.5))}
