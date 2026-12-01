@@ -4,7 +4,7 @@ sys.path.insert(0, ".")
 from va import texture
 
 SRC, OUT, FPS = "out/chunk1_clean.mp4", "out/chunk1_preview.mp4", 30
-GLITCH_AT, SWEEP_AT, BLACK_AT, FADE_AT = 301, 386, 506, 496
+GLITCH_AT, SWEEP_AT, BLACK_AT, FADE_AT = 332, 424, 557, 547
 flash = json.load(open("remotion-app/public/kit-spec.json"))["flash"]["tint"]
 pk = int(np.argmax(flash)); HIT = flash[pk:]                                # measured decay of the red hit (peak, then ~7 f to zero)
 rng_g = np.random.default_rng(7)
@@ -47,13 +47,13 @@ def sound(n_frames, sr=44100):
         for k in range(4 + (i % 2)): add(2 + 3 * i + 5 * k, click())                       # flaps: digits
     for i in range(7):
         for k in range(3 + (i % 2)): add(62 + 3 * i + 5 * k, click())                      # flaps: BEIJING
-    add(115, boom(0.85))                                                                    # "never"
-    for fr in range(271, 301, 30): add(fr, ping())
-    add(301, boom(0.9, 1.1))                                                                # "silent"
-    add(386, ping(700, 0.12, 0.6))                                                          # military ping (lower)
-    add(529, boom(0.5, 0.8))                                                                # "nothing"
-    y[t(301): t(301) + int(0.45 * sr)] *= 0.25                                     # duck the bed right after the boom
-    y[t(506): t(549)] *= np.linspace(1, 0.15, len(y[t(506): t(549)]))                       # N4 near-silence
+    add(127, boom(0.85))                                                                    # "never"
+    for fr in range(302, 332, 30): add(fr, ping())
+    add(332, boom(0.9, 1.1))                                                                # "silent"
+    add(424, ping(700, 0.12, 0.6))                                                          # military ping (lower)
+    add(582, boom(0.5, 0.8))                                                                # "nothing"
+    y[t(332): t(332) + int(0.45 * sr)] *= 0.25                                     # duck the bed right after the boom
+    y[t(557): t(600)] *= np.linspace(1, 0.15, len(y[t(557): t(600)]))                       # N4 near-silence
     return np.clip(y, -0.98, 0.98), sr
 
 cap = cv2.VideoCapture(SRC); frames = []

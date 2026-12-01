@@ -4,228 +4,228 @@
   {
    "id": "N1",
    "start_f": 2,
-   "end_f": 159,
+   "end_f": 175,
    "words": [
     {
      "word": "Two",
      "start": 2,
-     "end": 6
+     "end": 7
     },
     {
      "word": "hundred",
-     "start": 8,
-     "end": 17
+     "start": 9,
+     "end": 19
     },
     {
      "word": "thirty-nine",
-     "start": 21,
-     "end": 37
+     "start": 23,
+     "end": 40
     },
     {
      "word": "people",
-     "start": 41,
-     "end": 52
+     "start": 45,
+     "end": 57
     },
     {
      "word": "boarded",
-     "start": 56,
-     "end": 63
+     "start": 62,
+     "end": 69
     },
     {
      "word": "a",
-     "start": 65,
-     "end": 67
+     "start": 71,
+     "end": 74
     },
     {
      "word": "flight",
-     "start": 69,
-     "end": 78
+     "start": 76,
+     "end": 86
     },
     {
      "word": "to",
-     "start": 80,
-     "end": 82
+     "start": 88,
+     "end": 91
     },
     {
      "word": "Beijing.",
-     "start": 85,
-     "end": 107
+     "start": 93,
+     "end": 118
     },
     {
      "word": "It",
-     "start": 115,
-     "end": 119
+     "start": 127,
+     "end": 131
     },
     {
      "word": "never",
-     "start": 124,
-     "end": 130
+     "start": 136,
+     "end": 143
     },
     {
      "word": "landed.",
-     "start": 133,
-     "end": 159
+     "start": 146,
+     "end": 175
     }
    ]
   },
   {
    "id": "N2",
-   "start_f": 176,
-   "end_f": 317,
+   "start_f": 194,
+   "end_f": 348,
    "words": [
     {
      "word": "In",
-     "start": 176,
-     "end": 177
+     "start": 194,
+     "end": 195
     },
     {
      "word": "the",
-     "start": 179,
-     "end": 181
+     "start": 197,
+     "end": 200
     },
     {
      "word": "early",
-     "start": 186,
-     "end": 190
+     "start": 204,
+     "end": 209
     },
     {
      "word": "hours",
-     "start": 192,
-     "end": 201
+     "start": 212,
+     "end": 221
     },
     {
      "word": "of",
-     "start": 203,
-     "end": 205
+     "start": 224,
+     "end": 226
     },
     {
      "word": "March",
-     "start": 208,
-     "end": 214
+     "start": 228,
+     "end": 236
     },
     {
      "word": "eighth,",
-     "start": 218,
-     "end": 229
+     "start": 240,
+     "end": 252
     },
     {
      "word": "twenty",
-     "start": 234,
-     "end": 238
+     "start": 257,
+     "end": 262
     },
     {
      "word": "fourteen,",
-     "start": 240,
-     "end": 264
+     "start": 264,
+     "end": 291
     },
     {
      "word": "its",
-     "start": 268,
-     "end": 271
+     "start": 294,
+     "end": 298
     },
     {
      "word": "transponder",
-     "start": 276,
-     "end": 290
+     "start": 304,
+     "end": 320
     },
     {
      "word": "went",
-     "start": 293,
-     "end": 297
+     "start": 322,
+     "end": 327
     },
     {
      "word": "silent.",
-     "start": 301,
-     "end": 317
+     "start": 332,
+     "end": 348
     }
    ]
   },
   {
    "id": "N3",
-   "start_f": 334,
-   "end_f": 485,
+   "start_f": 368,
+   "end_f": 533,
    "words": [
     {
      "word": "Civilian",
-     "start": 334,
-     "end": 340
+     "start": 368,
+     "end": 374
     },
     {
      "word": "radar",
-     "start": 342,
-     "end": 353
+     "start": 376,
+     "end": 388
     },
     {
      "word": "lost",
-     "start": 355,
-     "end": 364
+     "start": 391,
+     "end": 400
     },
     {
      "word": "it.",
-     "start": 366,
-     "end": 378
-    },
-    {
-     "word": "Military",
-     "start": 386,
-     "end": 397
-    },
-    {
-     "word": "radar",
-     "start": 399,
-     "end": 408
-    },
-    {
-     "word": "kept",
-     "start": 410,
+     "start": 403,
      "end": 416
     },
     {
+     "word": "Military",
+     "start": 424,
+     "end": 436
+    },
+    {
+     "word": "radar",
+     "start": 439,
+     "end": 448
+    },
+    {
+     "word": "kept",
+     "start": 451,
+     "end": 458
+    },
+    {
      "word": "tracking",
-     "start": 423,
-     "end": 430
+     "start": 465,
+     "end": 472
     },
     {
      "word": "something,",
-     "start": 432,
-     "end": 454
+     "start": 475,
+     "end": 499
     },
     {
      "word": "far",
-     "start": 456,
-     "end": 462
+     "start": 501,
+     "end": 508
     },
     {
      "word": "off",
-     "start": 464,
-     "end": 467
+     "start": 511,
+     "end": 513
     },
     {
      "word": "its",
-     "start": 469,
-     "end": 473
+     "start": 516,
+     "end": 520
     },
     {
      "word": "route.",
-     "start": 475,
-     "end": 485
+     "start": 523,
+     "end": 533
     }
    ]
   },
   {
    "id": "N4",
-   "start_f": 506,
-   "end_f": 543,
+   "start_f": 557,
+   "end_f": 598,
    "words": [
     {
      "word": "Then,",
-     "start": 506,
-     "end": 521
+     "start": 557,
+     "end": 573
     },
     {
      "word": "nothing.",
-     "start": 529,
-     "end": 543
+     "start": 582,
+     "end": 598
     }
    ]
   }

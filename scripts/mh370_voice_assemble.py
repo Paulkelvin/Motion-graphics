@@ -21,8 +21,8 @@ for w in words: bs.setdefault(w["beat"], []).append(w)
 print("total", round(len(out) / SR, 2), "s")
 for b, ws in bs.items(): print(b, ws[0]["start"], "-", ws[-1]["end"], " ".join(w["word"] for w in ws))
 # tempo: Lily is slow for a 60 s film; 1.10x with pitch preserved brings the cut to ~62 s (the planned length)
-import subprocess; T = 1.10
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", D + "voice_final.wav", "-filter:a", f"atempo={T}", D + "voice_final_t.wav"], check=True)
+import subprocess; T = 1.00
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", D + "voice_final.wav", "-c:a", "pcm_s16le", D + "voice_final_t.wav"], check=True)
 for w in words: w["start"] = round(w["start"] / T, 3); w["end"] = round(w["end"] / T, 3)
 for w in words: w["f"] = round(w["start"] * 30)
 json.dump(words, open(D + "words_final_t.json", "w"), indent=1)
