@@ -3,7 +3,7 @@ import {AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, static
 import timing from '../../public/mh370/timing.json';
 
 // Chunk 1 preview (beats N1-N4). Clean render: texture, glitch, red hit, desaturation and 20 fps cadence are applied afterwards (scripts/mh370_post.py).
-export const C1_FRAMES = 526;
+export const C1_FRAMES = 549;
 const W = 720, H = 1280, PW = 768, PH = 1376, BASE = 0.9375;           // plate space is 768x1376 (the Flow images), scaled to cover 720x1280
 const MONO = '"DejaVu Sans Mono", "Courier New", monospace';
 const eo = Easing.bezier(0.16, 1, 0.3, 1);
@@ -142,20 +142,20 @@ export const Chunk1: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {/* N1 */}
-      {S(0, 103, <Plate src="N1-02" s0={1} s1={1.28} dur={100} ox={384} oy={370}><Board frame={boardFrame} /></Plate>)}
-      {S(103, 155, <AbsoluteFill><OffthreadVideo src={staticFile('mh370/N1-01_veo.mp4')} muted style={{width: W, height: H, objectFit: 'cover'}} /></AbsoluteFill>)}
+      {S(0, 115, <Plate src="N1-02" s0={1} s1={1.28} dur={112} ox={384} oy={370}><Board frame={boardFrame} /></Plate>)}
+      {S(115, 176, <AbsoluteFill><OffthreadVideo src={staticFile('mh370/N1-01_veo.mp4')} muted style={{width: W, height: H, objectFit: 'cover'}} /></AbsoluteFill>)}
       {/* N2 */}
-      {S(155, 260, <Plate src="N2-01" s0={1} s1={1.10} dur={104} ox={384} oy={420} />)}
-      {S(209, 260, <DateCard />)}
-      {S(260, 318, <Plate src="N2-02" s0={1.0} s1={1.06} dur={58}><Radar frame={f - 260} lost={32} /></Plate>)}
+      {S(176, 268, <Plate src="N2-01" s0={1} s1={1.10} dur={92} ox={384} oy={420} />)}
+      {S(208, 268, <DateCard />)}
+      {S(268, 334, <Plate src="N2-02" s0={1.0} s1={1.06} dur={66}><Radar frame={f - 268} lost={33} /></Plate>)}
       {/* N3 */}
-      {S(318, 382, <Plate src="N2-04" s0={1.0} s1={1.05} dur={64}><div style={{position: 'absolute', left: 150, top: 330, fontFamily: MONO, fontSize: 40, color: '#cfe3ee', opacity: 0.9}}>NO DATA</div></Plate>)}
-      {S(318, 382, <Tag x={36} y={96} text="CIVILIAN" at={4} />)}
-      {S(367, 405, <SweepWipe dur={14} top={<Plate src="N3-02" s0={1} s1={1.06} dur={38} />} />)}
-      {S(367, 405, <Tag x={36} y={96} text="MILITARY" color="#ffb85a" at={14} />)}
-      {S(405, 484, <Plate src="N3-03" s0={1} s1={1.05} dur={79}><Route /></Plate>)}
+      {S(334, 400, <Plate src="N2-04" s0={1.0} s1={1.05} dur={66}><div style={{position: 'absolute', left: 150, top: 330, fontFamily: MONO, fontSize: 40, color: '#cfe3ee', opacity: 0.9}}>NO DATA</div></Plate>)}
+      {S(334, 400, <Tag x={36} y={96} text="CIVILIAN" at={4} />)}
+      {S(386, 424, <SweepWipe dur={14} top={<Plate src="N3-02" s0={1} s1={1.06} dur={38} />} />)}
+      {S(386, 424, <Tag x={36} y={96} text="MILITARY" color="#ffb85a" at={14} />)}
+      {S(424, 506, <Plate src="N3-03" s0={1} s1={1.05} dur={82}><Route /></Plate>)}
       {/* N4 */}
-      {S(484, 526, <AbsoluteFill style={{background: '#000'}}><Ping /></AbsoluteFill>)}
+      {S(506, 549, <AbsoluteFill style={{background: '#000'}}><Ping /></AbsoluteFill>)}
       <Caption frame={f} />
     </AbsoluteFill>
   );
