@@ -165,22 +165,17 @@ export const Chunk1B: React.FC = () => {
   const f = useCurrentFrame();
   type S = {from: number; tr: Tr; node: React.ReactNode};
   const shots: S[] = [
-    {from: 0, tr: {type: 'hard', T: 0}, node: <Plate src="N1-02" s0={1} s1={1.34} dur={50} ox={384} oy={370}><Flipboard /></Plate>},
-    {from: 44, tr: {type: 'push', T: 8}, node: <AbsoluteFill><div style={{position: 'absolute', inset: 0, filter: 'brightness(0.5) saturate(0.65) hue-rotate(-8deg)'}}><Plate src="N1-03" s0={1.05} s1={1.2} dur={30} ox={330} oy={520} /></div><PassengerCounter /><Sequence from={2}><ScanLine /></Sequence></AbsoluteFill>},
-    {from: 70, tr: {type: 'slide', T: 7}, node: <AbsoluteFill><Vid src="N1-04_veo" scale={[1, 1.08]} dur={60} /><RouteArc dotT={0.62 * lin(f - 70, 10, 57)} frame={f - 70} tagAt={10} /></AbsoluteFill>},
-    {from: 127, tr: {type: 'hard', T: 0}, node: <AbsoluteFill style={{background: '#02080a'}}><RouteArc grid frame={f - 127 + 57} tagAt={0} dotT={0.62 + 0.1 * ease(f - 127, 0, 9)} fade={f - 127 < 19 ? 1 : Math.max(0, 1 - (f - 127 - 19) / 10) * (Math.floor((f - 127) / 3) % 2 ? 1 : 0.35)} /><svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}><circle cx={ARC[0][0]} cy={ARC[0][1]} r={9} fill="#d8ffe6" /></svg><FrozenRing t={f - 127} /></AbsoluteFill>},
-    {from: 168, tr: {type: 'iris', T: 10, cx: 360, cy: 560}, node: <Vid src="N1-01_veo" start={14} scale={[1, 1.1]} dur={40} />},
-    {from: 194, tr: {type: 'dive', T: 10}, node: <Plate src="N1-06" s0={1.0} s1={1.55} dur={36} ox={265} oy={330}><ClockHand /></Plate>},
-    {from: 228, tr: {type: 'push', T: 9}, node: <AbsoluteFill><Plate src="N2-01" s0={1.0} s1={1.12} dur={40} ox={384} oy={420} /><DateFlap /></AbsoluteFill>},
-    {from: 264, tr: {type: 'slide', T: 7}, node: <FocusPull />},
+    {from: 0, tr: {type: 'hard', T: 0}, node: <Plate src="N1-02" s0={1} s1={1.34} dur={62} ox={384} oy={370}><Flipboard /></Plate>},
+    {from: 62, tr: {type: 'slide', T: 10}, node: <AbsoluteFill><Vid src="N1-04_veo" scale={[1, 1.08]} dur={65} /><RouteArc dotT={0.62 * lin(f - 62, 16, 65)} frame={f - 62} tagAt={16} /></AbsoluteFill>},
+    {from: 127, tr: {type: 'hard', T: 0}, node: <AbsoluteFill style={{background: '#02080a'}}><RouteArc grid frame={f - 127 + 65} tagAt={16} dotT={0.62 + 0.1 * ease(f - 127, 0, 9)} fade={f - 127 < 19 ? 1 : Math.max(0, 1 - (f - 127 - 19) / 12) * (Math.floor((f - 127) / 3) % 2 ? 1 : 0.35)} /><FrozenRing t={f - 127} /></AbsoluteFill>},
+    {from: 178, tr: {type: 'dive', T: 12}, node: <Plate src="N1-06" s0={1.0} s1={1.5} dur={50} ox={265} oy={330}><ClockHand /></Plate>},
+    {from: 228, tr: {type: 'push', T: 12}, node: <AbsoluteFill><Plate src="N2-01" s0={1.0} s1={1.12} dur={66} ox={384} oy={420} /><DateFlap /></AbsoluteFill>},
     {from: 294, tr: {type: 'iris', T: 12, cx: 330, cy: 760}, node: <AbsoluteFill><Plate src="N2-02" s0={1.0} s1={1.08} dur={44}><Radar frame={f - 294} lost={38} /></Plate><SignalChip t0={10} lostAt={38} /><RingPings x={330} y={760} every={13} until={38} /></AbsoluteFill>},
-    {from: 332, tr: {type: 'hard', T: 0}, node: <AbsoluteFill><Plate src="N2-04" s0={1.0} s1={1.05} dur={20}><div style={{position: 'absolute', left: 150, top: 330, fontFamily: MONO, fontSize: 40, color: '#cfe3ee', opacity: 0.9}}>NO DATA{Math.floor((f - 332) / 5) % 2 ? '_' : ''}</div></Plate><StaticTear /></AbsoluteFill>},
-    {from: 352, tr: {type: 'hard', T: 0}, node: <AbsoluteFill><Plate src="N2-05" s0={1.05} s1={1.35} dur={16} ox={384} oy={680} /><div style={{position: 'absolute', left: 384 * 0.9375 - 130, top: 683 * 0.9375 - 130, width: 260, height: 260, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,40,40,0.65), rgba(255,40,40,0) 70%)', mixBlendMode: 'screen', opacity: Math.max(0.05, 1 - (f - 352) / 14) * (Math.floor((f - 352) / 2) % 2 ? 0.6 : 1)}} /></AbsoluteFill>},
-    {from: 368, tr: {type: 'push', T: 9}, node: <AbsoluteFill><Plate src="C1" s0={1.0} s1={1.55} dur={50} ox={385} oy={457}><div style={{position: 'absolute', left: 0, top: 0, width: PW, height: PH, transform: 'none'}}><CivilianScopeInPlate lostAt={23} /></div></Plate><Tag x={36} y={96} text="CIVILIAN" at={3} /></AbsoluteFill>},
-    {from: 424, tr: {type: 'sweep', T: 14}, node: <AbsoluteFill><Plate src="N3-02" s0={1.0} s1={1.1} dur={30}><AmberReturns /></Plate><Tag x={36} y={96} text="MILITARY" color="#ffb85a" at={10} /></AbsoluteFill>},
-    {from: 451, tr: {type: 'slide', T: 6}, node: <Vid src="N3-01_veo" start={10} scale={[1.0, 1.12]} dur={28} />},
-    {from: 475, tr: {type: 'dive', T: 9}, node: <AbsoluteFill><Plate src="N3-04" s0={1.0} s1={1.35} dur={26} ox={512} oy={363} /><RingPings x={500} y={318} every={9} color="226,38,58" /></AbsoluteFill>},
-    {from: 501, tr: {type: 'push', T: 8}, node: <Plate src="N3-03" s0={1.0} s1={1.1} dur={56}><Route /><BlipDot frame={f - 501} /></Plate>},
+    {from: 332, tr: {type: 'hard', T: 0}, node: <AbsoluteFill><Plate src="N2-04" s0={1.0} s1={1.05} dur={36}><div style={{position: 'absolute', left: 150, top: 330, fontFamily: MONO, fontSize: 40, color: '#cfe3ee', opacity: 0.9}}>NO DATA{Math.floor((f - 332) / 5) % 2 ? '_' : ''}</div></Plate><StaticTear /></AbsoluteFill>},
+    {from: 368, tr: {type: 'push', T: 12}, node: <AbsoluteFill><Plate src="C1" s0={1.0} s1={1.5} dur={56} ox={385} oy={457}><div style={{position: 'absolute', left: 0, top: 0, width: PW, height: PH}}><CivilianScopeInPlate lostAt={23} /></div></Plate><Tag x={36} y={96} text="CIVILIAN" at={3} /></AbsoluteFill>},
+    {from: 424, tr: {type: 'sweep', T: 14}, node: <AbsoluteFill><Plate src="N3-02" s0={1.0} s1={1.1} dur={51}><AmberReturns /></Plate><Tag x={36} y={96} text="MILITARY" color="#ffb85a" at={10} /></AbsoluteFill>},
+    {from: 475, tr: {type: 'dive', T: 10}, node: <AbsoluteFill><Plate src="N3-04" s0={1.0} s1={1.3} dur={35} ox={512} oy={363} /><RingPings x={500} y={318} every={11} color="226,38,58" /></AbsoluteFill>},
+    {from: 510, tr: {type: 'push', T: 12}, node: <Plate src="N3-03" s0={1.0} s1={1.1} dur={47}><Route /><BlipDot frame={f - 510} /></Plate>},
     {from: 557, tr: {type: 'hard', T: 0}, node: <AbsoluteFill style={{background: '#000'}}><Ping /></AbsoluteFill>},
   ];
   return (
@@ -207,7 +202,7 @@ const FrozenRing: React.FC<{t: number}> = ({t}) => {
 const CivilianScopeInPlate: React.FC<{lostAt: number}> = ({lostAt}) => <div style={{position: 'absolute', left: 0, top: 0, width: PW, height: PH}}><CivilianScope lostAt={lostAt} /></div>;
 const FlashHits: React.FC = () => {
   const f = useCurrentFrame();
-  const hits: [number, string][] = [[127, '255,255,255'], [352, '255,255,255'], [451, '255,230,200']];
+  const hits: [number, string][] = [[127, '255,255,255']];
   let a = 0, col = '255,255,255';
   for (const [at, c] of hits) { const d = f - at; if (d >= 0 && d < 4) { a = Math.max(a, 0.7 * (1 - d / 4)); col = c; } }
   return a > 0 ? <AbsoluteFill style={{background: `rgba(${col},${a})`}} /> : null;
