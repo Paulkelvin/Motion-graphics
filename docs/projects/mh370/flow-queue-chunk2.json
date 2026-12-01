@@ -1,0 +1,163 @@
+{
+ "notes": [
+  "Chunk 2. Attach S0 as style reference. Images cost 0 credits."
+ ],
+ "items": [
+  {
+   "order": 100,
+   "id": "N5-01",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: cold steel blue and deep navy shadows with small pale-white highlights. A generic unmarked communications satellite with two large gold-and-dark solar panels floating in space in the upper third, the curved night side of the Earth below it with a thin glowing blue atmosphere line and a few faint city lights, a sprinkling of tiny stars, the satellite sharp and the planet slightly soft, quiet and patient mood.",
+   "save_as": "N5-01.png"
+  },
+  {
+   "order": 101,
+   "id": "N5-02",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: cold steel blue and deep navy shadows with small pale-white highlights. The curved edge of the Earth seen from orbit at night, thin blue atmosphere glow along the horizon, dark ocean below with faint cloud swirls, a dense field of small stars above, a large calm empty area in the middle of the frame, no satellite, no city lights.",
+   "save_as": "N5-02.png"
+  },
+  {
+   "order": 102,
+   "id": "N5-03",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: cold steel blue and deep navy shadows with small pale-white highlights. A large white satellite ground-station dish on open flat land at night pointed up at a starry sky, low mist at its base, one small red warning light on the mast, a low concrete building with one lit window far to the side, wide shot, silent.",
+   "save_as": "N5-03.png"
+  },
+  {
+   "order": 103,
+   "id": "N5-04",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: cold steel blue and deep navy shadows with small pale-white highlights. A dense deep-space starfield with a faint cool blue nebula glow drifting diagonally, thousands of tiny sharp stars in different sizes, very dark, no planet, no objects.",
+   "save_as": "N5-04.png"
+  },
+  {
+   "order": 104,
+   "id": "N6-01",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: cold steel blue and deep navy shadows with small pale-white highlights. The southern Indian Ocean seen from high orbit in daylight, unbroken deep blue water, soft white cloud bands and spiral weather systems, the pale outline of Antarctica's ice at the very bottom edge, the curved horizon at the top edge, no ships, no land labels, no grid lines.",
+   "save_as": "N6-01.png"
+  },
+  {
+   "order": 105,
+   "id": "N6-02",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, clean image with no grain or noise, no text, no logos, no watermarks. Top-down view of a single plain blank sheet of white office paper lying on a dark wooden desk, a black ballpoint pen resting diagonally across the lower corner, warm soft lamp light from the upper left, the paper completely empty with no writing, no lines, no letterhead, a gentle shadow under its edges, vertical 9:16.",
+   "save_as": "N6-02.png"
+  },
+  {
+   "order": 106,
+   "id": "N7-01",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: deep blue-black water, teal and cyan light, small pale highlights, calm and vast. Underwater view looking straight down into the deep sea, soft shafts of pale light fading from the surface at the top into total blue-black darkness below, drifting marine snow particles in sharp focus near the camera, no creatures, no divers, still and patient mood.",
+   "save_as": "N7-01.png"
+  },
+  {
+   "order": 107,
+   "id": "N7-02",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: deep blue-black water, teal and cyan light, small pale highlights, calm and vast. A vast empty deep-sea floor at night lit faintly from above, fine pale sediment in long smooth ridges and gentle underwater dunes receding into dark water, a few tiny drifting particles, no fish, no wreckage, no objects, wide and silent.",
+   "save_as": "N7-02.png"
+  },
+  {
+   "order": 108,
+   "id": "N7-03",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: deep blue-black water, teal and cyan light, small pale highlights, calm and vast. An unmarked yellow-and-grey torpedo-shaped underwater sonar survey vehicle seen from the side in dark deep water, a thin tow cable rising from it to the surface above, two small white lights on its nose glowing softly, marine snow drifting past, shallow depth of field.",
+   "save_as": "N7-03.png"
+  },
+  {
+   "order": 109,
+   "id": "N7-04",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces. A computer monitor in a dim survey ship control room showing only smooth abstract blue-to-cyan colour gradients of a seabed map with no numbers and no labels, reflected glow on the dark desk, two empty chairs, deep navy shadows with small cyan highlights, vertical 9:16.",
+   "save_as": "N7-04.png"
+  },
+  {
+   "order": 110,
+   "id": "N8-01",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: deep blue-black water, teal and cyan light, small pale highlights, calm and vast. A lone unmarked offshore survey ship seen from a low angle on a calm open ocean at night, deck floodlights glowing amber-white on the hull and a crane at the stern, faint reflections on slow swells, thin low cloud on the horizon, a large empty sky above, no name, no flag, no markings.",
+   "save_as": "N8-01.png"
+  },
+  {
+   "order": 111,
+   "id": "N8-02",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, gentle bloom on lights, clean image with no grain or noise, no text, no logos, no watermarks, no recognisable faces, vertical 9:16 with empty space in the lower third. Palette: deep blue-black water, teal and cyan light, small pale highlights, calm and vast. A small unmarked orange-and-grey autonomous underwater vehicle with short front lights descending in dark water, a thin cable trailing up out of frame, soft light from the surface far above, marine snow, shallow depth of field.",
+   "save_as": "N8-02.png"
+  },
+  {
+   "order": 112,
+   "id": "N8-03",
+   "kind": "image",
+   "aspect": "9:16",
+   "variants": 4,
+   "reference_images": [
+    "S0"
+   ],
+   "prompt": "Soft matte cinematic documentary still, slightly lifted blacks, medium exposure, clean image with no grain or noise, no text, no logos, no watermarks. Top-down view of a plain blank cream-coloured legal document page lying on a dark desk with a silver pen across the corner and a small paper clip at the top, warm lamp light from the upper left, the page completely empty with no printed lines or words, vertical 9:16.",
+   "save_as": "N8-03.png"
+  }
+ ]
+}
