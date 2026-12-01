@@ -4,14 +4,14 @@ import timing from '../../public/mh370/timing.json';
 
 // Chunk 1 preview (beats N1-N4). Clean render: texture, glitch, red hit, desaturation and 20 fps cadence are applied afterwards (scripts/mh370_post.py).
 export const C1_FRAMES = 600;
-const W = 720, H = 1280, PW = 768, PH = 1376, BASE = 0.9375;           // plate space is 768x1376 (the Flow images), scaled to cover 720x1280
-const MONO = '"DejaVu Sans Mono", "Courier New", monospace';
-const eo = Easing.bezier(0.16, 1, 0.3, 1);
-const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: eo});
-const lin = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+export const W = 720, H = 1280, PW = 768, PH = 1376, BASE = 0.9375;           // plate space is 768x1376 (the Flow images), scaled to cover 720x1280
+export const MONO = '"DejaVu Sans Mono", "Courier New", monospace';
+export const eo = Easing.bezier(0.16, 1, 0.3, 1);
+export const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: eo});
+export const lin = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 // ---------------------------------------------------------------- plate with a slow camera move; children are drawn in plate coordinates
-const Plate: React.FC<{src: string; s0?: number; s1?: number; dur: number; ox?: number; oy?: number; dx?: number; children?: React.ReactNode}> = ({src, s0 = 1, s1 = 1.06, dur, ox = PW / 2, oy = PH / 2, dx = 0, children}) => {
+export const Plate: React.FC<{src: string; s0?: number; s1?: number; dur: number; ox?: number; oy?: number; dx?: number; children?: React.ReactNode}> = ({src, s0 = 1, s1 = 1.06, dur, ox = PW / 2, oy = PH / 2, dx = 0, children}) => {
   const f = useCurrentFrame();
   const s = s0 + (s1 - s0) * ease(f, 0, dur);
   return (
@@ -27,8 +27,8 @@ const Plate: React.FC<{src: string; s0?: number; s1?: number; dur: number; ox?: 
 };
 
 // ---------------------------------------------------------------- split-flap board
-const rnd = (seed: number) => { let x = seed * 9301 + 49297; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; };
-const Cell: React.FC<{target: string; start: number; charset: string; flips: number; w: number; h: number; seed: number; frame: number}> = ({target, start, charset, flips, w, h, seed, frame}) => {
+export const rnd = (seed: number) => { let x = seed * 9301 + 49297; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; };
+export const Cell: React.FC<{target: string; start: number; charset: string; flips: number; w: number; h: number; seed: number; frame: number}> = ({target, start, charset, flips, w, h, seed, frame}) => {
   const R = rnd(seed), seq = [' ']; for (let i = 0; i < flips - 1; i++) seq.push(charset[Math.floor(R() * charset.length)]); seq.push(target);
   const FL = 5, t = frame - start, i = Math.max(0, Math.min(flips - 1, Math.floor(t / FL))), p = t < 0 ? 0 : t >= flips * FL ? 1 : (t % FL) / FL;
   const done = t >= flips * FL, prev = t < 0 ? ' ' : seq[i], next = t < 0 ? ' ' : done ? target : seq[i + 1];
@@ -61,7 +61,7 @@ const Board: React.FC<{frame: number}> = ({frame}) => {
 };
 
 // ---------------------------------------------------------------- radar overlay on the N2-02 glass (ellipse in plate coordinates)
-const Radar: React.FC<{frame: number; lost: number}> = ({frame, lost}) => {
+export const Radar: React.FC<{frame: number; lost: number}> = ({frame, lost}) => {
   const cx = 385, cy = 540, rx = 215, ry = 300;
   const sweep = ((frame * 6) % 360);
   const alive = frame < lost;
@@ -95,7 +95,7 @@ const Caption: React.FC<{frame: number}> = ({frame}) => {
 };
 
 // ---------------------------------------------------------------- radar-sweep wipe: the beam reveals the next picture
-const SweepWipe: React.FC<{dur: number; top: React.ReactNode}> = ({dur, top}) => {
+export const SweepWipe: React.FC<{dur: number; top: React.ReactNode}> = ({dur, top}) => {
   const f = useCurrentFrame(); const a = 360 * lin(f, 0, dur);
   return (
     <AbsoluteFill>
@@ -106,7 +106,7 @@ const SweepWipe: React.FC<{dur: number; top: React.ReactNode}> = ({dur, top}) =>
 };
 
 // ---------------------------------------------------------------- route overlay on the paper chart
-const Route: React.FC = () => {
+export const Route: React.FC = () => {
   const f = useCurrentFrame();
   const planned = lin(f, 0, 14), red = ease(f, 18, 40), p = (t: number) => `${t}`;
   const pathP = 'M 90 1060 C 260 900, 420 700, 690 330', pathR = 'M 395 760 C 470 760, 520 860, 600 1030';
@@ -120,17 +120,17 @@ const Route: React.FC = () => {
   );
 };
 
-const Tag: React.FC<{x: number; y: number; text: string; color?: string; at?: number}> = ({x, y, text, color = '#d8ffe6', at = 0}) => {
+export const Tag: React.FC<{x: number; y: number; text: string; color?: string; at?: number}> = ({x, y, text, color = '#d8ffe6', at = 0}) => {
   const f = useCurrentFrame();
   return <div style={{position: 'absolute', left: x, top: y, fontFamily: MONO, fontSize: 30, color, border: `2px solid ${color}`, padding: '3px 14px', background: 'rgba(0,0,0,0.55)', opacity: lin(f, at, at + 5)}}>{text}</div>;
 };
 
-const DateCard: React.FC = () => {
+export const DateCard: React.FC = () => {
   const f = useCurrentFrame();
   return <div style={{position: 'absolute', left: 0, width: W, top: H * 0.09, textAlign: 'center', fontFamily: '"DejaVu Sans", Arial, sans-serif', fontWeight: 300, fontSize: 40, letterSpacing: 5, color: '#f3efe6', textShadow: '0 0 16px rgba(255,230,190,0.5)', opacity: lin(f, 0, 6)}}>8 MARCH 2014</div>;
 };
 
-const Ping: React.FC = () => {
+export const Ping: React.FC = () => {
   const f = useCurrentFrame(); const k = ease(f, 0, 30), r = 20 + 300 * k, a = 0.95 * (1 - lin(f, 0, 34));
   return <div style={{position: 'absolute', left: W / 2 - r, top: H * 0.46 - r, width: 2 * r, height: 2 * r, borderRadius: '50%', border: `${Math.max(1, 5 * (1 - lin(f, 0, 34)))}px solid rgba(190,255,215,${a})`}} />;
 };

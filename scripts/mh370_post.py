@@ -3,7 +3,7 @@ import sys, json, subprocess, numpy as np, cv2, soundfile as sf
 sys.path.insert(0, ".")
 from va import texture
 
-SRC, OUT, FPS = "out/chunk1_clean.mp4", "out/chunk1_preview.mp4", 30
+SRC, OUT, FPS = (sys.argv[1] if len(sys.argv) > 1 else "out/chunk1_clean.mp4"), (sys.argv[2] if len(sys.argv) > 2 else "out/chunk1_preview.mp4"), 30
 GLITCH_AT, SWEEP_AT, BLACK_AT, FADE_AT = 332, 424, 557, 547
 flash = json.load(open("remotion-app/public/kit-spec.json"))["flash"]["tint"]
 pk = int(np.argmax(flash)); HIT = flash[pk:]                                # measured decay of the red hit (peak, then ~7 f to zero)
