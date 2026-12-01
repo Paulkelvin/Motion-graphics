@@ -8,3 +8,4 @@ out/
 *.wav
 __pycache__/
 assets/
+.env
