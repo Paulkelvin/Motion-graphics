@@ -1,7 +1,7 @@
 """Orbit ring: 20 s seamless loop (4 laps of 5 s). The ball is fast at the bottom, hesitates on the climb, crawls over the top, then falls away.
 Writes remotion-app/public/orbit_path.json (angle per frame) and out/orbit_sound.wav (synthesized, original), then muxes out/orbit_ring_20s.mp4."""
 import json, numpy as np, soundfile as sf, subprocess
-FPS, SEC, LAPS, SR = 30, 20, 4, 44100
+FPS, SEC, LAPS, SR = 30, 25, 5, 44100
 RX, RY = 250.0, 430.0
 VMIN, DIP_AT, DIP_W, DIP_D = 0.20, 2 * np.pi - 0.55, 0.38, 0.40
 def height(a): return (1 - np.cos(a)) / 2                                   # 0 at the top, 1 at the bottom

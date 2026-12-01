@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import path from '../../public/orbit_path.json';
 
 // A dotted white ring (vertical, reel size) with one small white ball travelling along it. Nothing else.
-export const ORBIT_FRAMES = 600;
+export const ORBIT_FRAMES = 750;
 const W = 720, H = 1280, CX = W / 2, CY = H / 2, RX = 250, RY = 430;
 const pt = (a: number) => [CX + RX * Math.cos(a), CY + RY * Math.sin(a)];
 export const OrbitRing: React.FC = () => {

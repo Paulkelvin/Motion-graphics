@@ -2,7 +2,7 @@
 one gentle low swell at the bottom and one soft breath over the top. No sharp transients except the ticks."""
 import json, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR, FPS, SEC, LAPS = 44100, 30, 20, 4
+SR, FPS, SEC, LAPS = 44100, 30, 25, 5
 A = np.array(json.load(open("remotion-app/public/orbit_path.json"))["angles"]); L = SEC * SR; N = (SEC + 4) * SR
 rng = np.random.default_rng(5); y = np.zeros(N, np.float32)
 fr = lambda arr: np.interp(np.arange(L) / SR * FPS, np.arange(len(arr)), arr)
@@ -27,7 +27,7 @@ def swell(at, ln, amp, tone, cutoff, seed):
     else: seg[i:i + n] = sig[:N - i]
     return seg, i
 t_ = np.arange(len(A)) / FPS; ph_lap = (A - np.pi) / (2 * np.pi)
-bottoms = [0.0] + [t_[np.argmax(ph_lap >= k)] for k in range(1, 4)]; crests = [t_[np.argmax(ph_lap >= k + 0.5)] for k in range(4)]
+bottoms = [0.0] + [t_[np.argmax(ph_lap >= k)] for k in range(1, LAPS)]; crests = [t_[np.argmax(ph_lap >= k + 0.5)] for k in range(LAPS)]
 for b in bottoms:                                                       # soft low swell as the ball sweeps through the bottom
     seg, i = swell(b, 1.8, 0.16, 68, 320, int(b * 10) + 1)
     if i < 0:                                                           # wrap the part before 0 onto the end of the loop
