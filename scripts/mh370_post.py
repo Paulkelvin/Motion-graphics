@@ -29,6 +29,13 @@ def red_hit(im, a):
 def desat(im, s):
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None].astype(np.float32); return np.clip(g + s * (im.astype(np.float32) - g), 0, 255).astype(np.uint8)
 
+def lift(im):
+    f = im.astype(np.float32) / 255.0
+    f = np.power(f, 0.80) * 1.10                                   # open the shadows, a little more exposure
+    f = (f - 0.5) * 1.12 + 0.5                                     # contrast
+    g = f.mean(axis=2, keepdims=True); f = g + (f - g) * 1.15     # saturation
+    return np.clip(f * 255, 0, 255).astype(np.uint8)
+
 def sat_factor(f):
     if f < GLITCH_AT: return 1.0
     if f < GLITCH_AT + 7: return 1 - (f - GLITCH_AT) / 7
@@ -78,6 +85,7 @@ for i, f in enumerate(frames):
     s = sat_factor(i)
     if s < 1: im = desat(im, s)
     if FADE_AT <= i < BLACK_AT: im = (im.astype(np.float32) * (1 - (i - FADE_AT) / (BLACK_AT - FADE_AT))).astype(np.uint8)
+    if i < BLACK_AT: im = lift(im)
     if i < BLACK_AT: im = texture.apply_v3(im, "newsprint", frame=i, seed=1)       # screen-fixed dot mesh, grain, specks, lifted blacks, vignette
     prev = im; p.stdin.write(im.tobytes())
     if i % 100 == 0: print("frame", i, flush=True)

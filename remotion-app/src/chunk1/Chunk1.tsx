@@ -8,15 +8,16 @@ export const W = 720, H = 1280, PW = 768, PH = 1376, BASE = 0.9375;           //
 export const MONO = '"DejaVu Sans Mono", "Courier New", monospace';
 export const eo = Easing.bezier(0.16, 1, 0.3, 1);
 export const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: eo});
+export const cam = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
 export const lin = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 // ---------------------------------------------------------------- plate with a slow camera move; children are drawn in plate coordinates
 export const Plate: React.FC<{src: string; s0?: number; s1?: number; dur: number; ox?: number; oy?: number; dx?: number; children?: React.ReactNode}> = ({src, s0 = 1, s1 = 1.06, dur, ox = PW / 2, oy = PH / 2, dx = 0, children}) => {
   const f = useCurrentFrame();
-  const s = s0 + (s1 - s0) * ease(f, 0, dur);
+  const s = s0 + (s1 - s0) * cam(f, 0, dur);
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: `${ox * BASE}px ${oy * BASE - 5}px`, transform: `translateX(${dx * ease(f, 0, dur)}px) scale(${s})`}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: `${ox * BASE}px ${oy * BASE - 5}px`, transform: `translateX(${dx * cam(f, 0, dur)}px) scale(${s})`}}>
         <div style={{position: 'absolute', left: 0, top: -5, width: PW, height: PH, transformOrigin: '0 0', transform: `scale(${BASE})`}}>
           <Img src={staticFile(`mh370/${src}.jpg`)} style={{width: PW, height: PH}} />
           {children}
@@ -122,7 +123,7 @@ export const Route: React.FC = () => {
 
 export const Tag: React.FC<{x: number; y: number; text: string; color?: string; at?: number}> = ({x, y, text, color = '#d8ffe6', at = 0}) => {
   const f = useCurrentFrame();
-  return <div style={{position: 'absolute', left: x, top: y, fontFamily: MONO, fontSize: 30, color, border: `2px solid ${color}`, padding: '3px 14px', background: 'rgba(0,0,0,0.55)', opacity: lin(f, at, at + 5)}}>{text}</div>;
+  return <div style={{position: 'absolute', left: x, top: y, fontFamily: MONO, fontSize: 46, color, border: `3px solid ${color}`, padding: '4px 20px', background: 'rgba(0,0,0,0.55)', opacity: lin(f, at, at + 5)}}>{text}</div>;
 };
 
 export const DateCard: React.FC = () => {

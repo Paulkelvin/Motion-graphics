@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import timing from '../../public/mh370/timing.json';
-import {W, H, PW, PH, MONO, ease, lin, Plate, Cell, Radar, Route, Tag, Ping, SweepWipe} from './Chunk1';
+import {W, H, PW, PH, MONO, ease, cam, lin, Plate, Cell, Radar, Route, Tag, Ping, SweepWipe} from './Chunk1';
 
 // Chunk 1, dense cut. One picture per phrase, a measured transition on every change (reference: 0.57 scene changes/s, 1.7 s mean shot),
 // and live elements inside the pictures (counters, split-flap date, route arc and dot, signal bars, screen-replaced radar, ping rings).
@@ -58,7 +58,7 @@ const Caption: React.FC = () => {
 
 // ---------------------------------------------------------------- pieces
 const Vid: React.FC<{src: string; start?: number; scale?: [number, number]; dur?: number; filter?: string}> = ({src, start = 0, scale = [1, 1.08], dur = 60, filter}) => {
-  const f = useCurrentFrame(); const s = scale[0] + (scale[1] - scale[0]) * ease(f, 0, dur);
+  const f = useCurrentFrame(); const s = scale[0] + (scale[1] - scale[0]) * cam(f, 0, dur);
   return <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}><OffthreadVideo src={staticFile(`mh370/${src}.mp4`)} startFrom={start} muted style={{width: W, height: H, objectFit: 'cover', transform: `scale(${s})`, filter}} /></AbsoluteFill>;
 };
 const Flipboard: React.FC = () => {
@@ -100,8 +100,8 @@ const RouteArc: React.FC<{dotT: number; frozen?: boolean; fade?: number; frame: 
         {frozen && <circle cx={dot[0]} cy={dot[1]} r={13 + 60 * lin(frame, 0, 24)} fill="none" stroke="#ffd68a" strokeWidth={3} opacity={0.9 * (1 - lin(frame, 0, 24))} />}
       </svg>
       {showTags && <>
-        <div style={{position: 'absolute', left: 40, top: 352, fontFamily: MONO, fontSize: 32, color: '#d8ffe6', background: 'rgba(0,0,0,0.6)', padding: '3px 12px', opacity: lin(frame, tagAt, tagAt + 4), transform: `translateX(${(1 - ease(frame, tagAt, tagAt + 10)) * -60}px)`}}>KUALA LUMPUR</div>
-        <div style={{position: 'absolute', left: 470, top: 140, fontFamily: MONO, fontSize: 32, color: '#d8ffe6', background: 'rgba(0,0,0,0.6)', padding: '3px 12px', opacity: lin(frame, tagAt + 13, tagAt + 17), transform: `translateX(${(1 - ease(frame, tagAt + 13, tagAt + 23)) * 60}px)`}}>BEIJING</div>
+        <div style={{position: 'absolute', left: 30, top: 372, fontFamily: MONO, fontSize: 46, color: '#d8ffe6', background: 'rgba(0,0,0,0.65)', padding: '4px 16px', opacity: lin(frame, tagAt, tagAt + 4), transform: `translateX(${(1 - ease(frame, tagAt, tagAt + 10)) * -60}px)`}}>KUALA LUMPUR</div>
+        <div style={{position: 'absolute', left: 420, top: 120, fontFamily: MONO, fontSize: 46, color: '#d8ffe6', background: 'rgba(0,0,0,0.65)', padding: '4px 16px', opacity: lin(frame, tagAt + 13, tagAt + 17), transform: `translateX(${(1 - ease(frame, tagAt + 13, tagAt + 23)) * 60}px)`}}>BEIJING</div>
       </>}
     </AbsoluteFill>);
 };
@@ -113,7 +113,7 @@ const ClockHand: React.FC = () => {
   </div>;
 };
 const DateFlap: React.FC = () => {
-  const f = useCurrentFrame(); const txt = '8 MARCH 2014'; const cw = 44, ch = 66;
+  const f = useCurrentFrame(); const txt = '8 MARCH 2014'; const cw = 50, ch = 76;
   return (
     <div style={{position: 'absolute', left: (W - (cw + 5) * txt.length) / 2, top: 86, display: 'flex', gap: 0, filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.6))'}}>
       {txt.split('').map((c, i) => c === ' ' ? <div key={i} style={{width: cw / 2}} /> : <Cell key={i} target={c} start={i} charset={'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'} flips={2 + (i % 2)} w={cw} h={ch} seed={21 + i * 5} frame={f} />)}
@@ -124,7 +124,7 @@ const SignalChip: React.FC<{t0: number; lostAt: number}> = ({t0, lostAt}) => {
   const bars = [0, 1, 2, 3, 4].map((i) => { const alive = f < lostAt - (4 - i) * 1.5; const pulse = 0.55 + 0.45 * Math.abs(Math.sin((f - t0) * 0.45 + i)); return alive ? pulse : 0.08; });
   return (
     <div style={{position: 'absolute', left: 40, top: 760, transform: `scale(${pop})`, transformOrigin: '0 100%', opacity: f >= t0 ? 1 : 0, fontFamily: MONO, color: '#d8ffe6', border: '2px solid #d8ffe6', background: 'rgba(0,25,10,0.7)', padding: '8px 14px'}}>
-      <div style={{fontSize: 24, letterSpacing: 2}}>TRANSPONDER</div>
+      <div style={{fontSize: 34, letterSpacing: 2}}>TRANSPONDER</div>
       <div style={{display: 'flex', gap: 6, alignItems: 'flex-end', height: 44, marginTop: 6}}>{bars.map((b, i) => <div key={i} style={{width: 14, height: 8 + i * 8, background: '#9dffc4', opacity: b}} />)}</div>
     </div>);
 };
@@ -148,7 +148,7 @@ const CivilianScope: React.FC<{lostAt: number}> = ({lostAt}) => {
         {[0.33, 0.66].map((q) => <div key={q} style={{position: 'absolute', left: R * (1 - q), top: R * (1 - q), width: 2 * R * q, height: 2 * R * q, borderRadius: '50%', border: '1.5px solid rgba(140,255,185,0.35)'}} />)}
       </div>
       <div style={{position: 'absolute', left: bx - x0 - 7, top: by - y0 - 7, width: 14, height: 14, borderRadius: 7, background: '#d8ffe6', boxShadow: '0 0 16px 5px rgba(150,255,190,0.8)', opacity: k}} />
-      <div style={{position: 'absolute', left: bx - x0 + 14, top: by - y0 - 44, fontFamily: MONO, fontSize: 24, color: '#d8ffe6', border: '2px solid rgba(190,255,215,0.85)', padding: '2px 10px', opacity: k}}>MH370</div>
+      <div style={{position: 'absolute', left: bx - x0 + 14, top: by - y0 - 44, fontFamily: MONO, fontSize: 34, color: '#d8ffe6', border: '2px solid rgba(190,255,215,0.85)', padding: '2px 12px', opacity: k}}>MH370</div>
       <div style={{position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 4px)'}} />
     </div>);
 };
@@ -165,17 +165,17 @@ export const Chunk1B: React.FC = () => {
   const f = useCurrentFrame();
   type S = {from: number; tr: Tr; node: React.ReactNode};
   const shots: S[] = [
-    {from: 0, tr: {type: 'hard', T: 0}, node: <Plate src="N1-02" s0={1} s1={1.34} dur={62} ox={384} oy={370}><Flipboard /></Plate>},
-    {from: 62, tr: {type: 'slide', T: 10}, node: <AbsoluteFill><Vid src="N1-04_veo" scale={[1, 1.08]} dur={65} /><RouteArc dotT={0.62 * lin(f - 62, 16, 65)} frame={f - 62} tagAt={16} /></AbsoluteFill>},
+    {from: 0, tr: {type: 'hard', T: 0}, node: <Plate src="N1-02" s0={1} s1={1.10} dur={62} ox={384} oy={370}><Flipboard /></Plate>},
+    {from: 62, tr: {type: 'slide', T: 10}, node: <AbsoluteFill><Plate src="N1-04" s0={1.0} s1={1.04} dur={65} ox={384} oy={500} /><RouteArc dotT={0.62 * lin(f - 62, 16, 65)} frame={f - 62} tagAt={16} /></AbsoluteFill>},
     {from: 127, tr: {type: 'hard', T: 0}, node: <AbsoluteFill style={{background: '#02080a'}}><RouteArc grid frame={f - 127 + 65} tagAt={16} dotT={0.62 + 0.1 * ease(f - 127, 0, 9)} fade={f - 127 < 19 ? 1 : Math.max(0, 1 - (f - 127 - 19) / 12) * (Math.floor((f - 127) / 3) % 2 ? 1 : 0.35)} /><FrozenRing t={f - 127} /></AbsoluteFill>},
-    {from: 178, tr: {type: 'dive', T: 12}, node: <Plate src="N1-06" s0={1.0} s1={1.5} dur={50} ox={265} oy={330}><ClockHand /></Plate>},
-    {from: 228, tr: {type: 'push', T: 12}, node: <AbsoluteFill><Plate src="N2-01" s0={1.0} s1={1.12} dur={66} ox={384} oy={420} /><DateFlap /></AbsoluteFill>},
-    {from: 294, tr: {type: 'iris', T: 12, cx: 330, cy: 760}, node: <AbsoluteFill><Plate src="N2-02" s0={1.0} s1={1.08} dur={44}><Radar frame={f - 294} lost={38} /></Plate><SignalChip t0={10} lostAt={38} /><RingPings x={330} y={760} every={13} until={38} /></AbsoluteFill>},
-    {from: 332, tr: {type: 'hard', T: 0}, node: <AbsoluteFill><Plate src="N2-04" s0={1.0} s1={1.05} dur={36}><div style={{position: 'absolute', left: 150, top: 330, fontFamily: MONO, fontSize: 40, color: '#cfe3ee', opacity: 0.9}}>NO DATA{Math.floor((f - 332) / 5) % 2 ? '_' : ''}</div></Plate><StaticTear /></AbsoluteFill>},
-    {from: 368, tr: {type: 'push', T: 12}, node: <AbsoluteFill><Plate src="C1" s0={1.0} s1={1.5} dur={56} ox={385} oy={457}><div style={{position: 'absolute', left: 0, top: 0, width: PW, height: PH}}><CivilianScopeInPlate lostAt={23} /></div></Plate><Tag x={36} y={96} text="CIVILIAN" at={3} /></AbsoluteFill>},
-    {from: 424, tr: {type: 'sweep', T: 14}, node: <AbsoluteFill><Plate src="N3-02" s0={1.0} s1={1.1} dur={51}><AmberReturns /></Plate><Tag x={36} y={96} text="MILITARY" color="#ffb85a" at={10} /></AbsoluteFill>},
-    {from: 475, tr: {type: 'dive', T: 10}, node: <AbsoluteFill><Plate src="N3-04" s0={1.0} s1={1.3} dur={35} ox={512} oy={363} /><RingPings x={500} y={318} every={11} color="226,38,58" /></AbsoluteFill>},
-    {from: 510, tr: {type: 'push', T: 12}, node: <Plate src="N3-03" s0={1.0} s1={1.1} dur={47}><Route /><BlipDot frame={f - 510} /></Plate>},
+    {from: 178, tr: {type: 'dive', T: 12}, node: <Plate src="N1-06" s0={1.0} s1={1.14} dur={50} ox={265} oy={330}><ClockHand /></Plate>},
+    {from: 228, tr: {type: 'push', T: 12}, node: <AbsoluteFill><Plate src="N2-01" s0={1.0} s1={1.05} dur={66} ox={384} oy={420} /><DateFlap /></AbsoluteFill>},
+    {from: 294, tr: {type: 'iris', T: 12, cx: 330, cy: 760}, node: <AbsoluteFill><Plate src="N2-02" s0={1.0} s1={1.04} dur={44}><Radar frame={f - 294} lost={38} /></Plate><SignalChip t0={10} lostAt={38} /><RingPings x={330} y={760} every={13} until={38} /></AbsoluteFill>},
+    {from: 332, tr: {type: 'hard', T: 0}, node: <AbsoluteFill><Plate src="N2-04" s0={1.0} s1={1.05} dur={36}><div style={{position: 'absolute', left: 150, top: 330, fontFamily: MONO, fontSize: 64, color: '#cfe3ee', opacity: 0.95}}>NO DATA{Math.floor((f - 332) / 5) % 2 ? '_' : ''}</div></Plate><StaticTear /></AbsoluteFill>},
+    {from: 368, tr: {type: 'push', T: 12}, node: <AbsoluteFill><Plate src="C1" s0={1.0} s1={1.12} dur={56} ox={385} oy={457}><div style={{position: 'absolute', left: 0, top: 0, width: PW, height: PH}}><CivilianScopeInPlate lostAt={23} /></div></Plate><Tag x={36} y={96} text="CIVILIAN" at={3} /></AbsoluteFill>},
+    {from: 424, tr: {type: 'sweep', T: 14}, node: <AbsoluteFill><Plate src="N3-02" s0={1.0} s1={1.04} dur={51}><AmberReturns /></Plate><Tag x={36} y={96} text="MILITARY" color="#ffb85a" at={10} /></AbsoluteFill>},
+    {from: 475, tr: {type: 'dive', T: 10}, node: <AbsoluteFill><Plate src="N3-04" s0={1.0} s1={1.06} dur={35} ox={512} oy={363} /><RingPings x={500} y={318} every={11} color="226,38,58" /></AbsoluteFill>},
+    {from: 510, tr: {type: 'push', T: 12}, node: <Plate src="N3-03" s0={1.0} s1={1.04} dur={47}><Route /><BlipDot frame={f - 510} /></Plate>},
     {from: 557, tr: {type: 'hard', T: 0}, node: <AbsoluteFill style={{background: '#000'}}><Ping /></AbsoluteFill>},
   ];
   return (
