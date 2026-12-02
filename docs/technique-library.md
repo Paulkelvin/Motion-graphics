@@ -27,3 +27,6 @@ Each entry: what it is -> how we measured it -> how we build it -> where the cod
 - Test "scene change vs same environment" by comparing both sides of the change.
 - Luma, saturation, vignette (corner/centre) arc; k-means palette per scene; fonts (low confidence).
 - Audio: loudness, band energies per 0.1 s (voice vs sub vs air), word times; do not claim sound effects you did not measure.
+
+## Motion log
+Full per-move analysis (what / why then / how, parameters, when NOT to use) is in `docs/studies/magnatesmedia-motion-log.md`, with per-frame data in `docs/studies/magnatesmedia_motion6.csv`. Read section 3 (the decision checklist) before placing any camera move.

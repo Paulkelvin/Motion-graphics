@@ -89,6 +89,8 @@ Run the same measurements on my render and on the reference, then check: cut fra
 - A recording can carry a different-language dub than the original captions; transcribe the file itself.
 - See `docs/technique-library.md` for what we already know how to build, and `docs/PROJECT-STATE.md` for the handoff.
 
+- Motion must be studied on **every frame**, per axis (pan x, pan y, zoom, roll), then **split by region** (column and row bands) to separate camera moves from layer moves; a single global fit can be dominated by one layer. For every move write: what it is, why it is there at that moment in the story, what carries or hides the change, how it is built (layers, parallax ratios, curve, duration, blur), and when not to use it. Template: `docs/studies/magnatesmedia-motion-log.md`.
+
 ### 11. External tools worth using (found by research, not yet adopted; check licences)
 - **TransNet V2** (shot-boundary neural net, PyTorch port on PyPI) as a second opinion on cuts.
 - **Gemini API video understanding** (timestamps, on-screen text, audio+visual): a semantic cross-check for "what is happening"; default sampling is about 1 fps, so use a higher frame rate for fast cuts, and treat its output as a claim to verify.
