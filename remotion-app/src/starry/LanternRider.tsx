@@ -222,7 +222,7 @@ export const LanternRider: React.FC = () => {
 
 // the opening picture on its own: sky, moon, stars and sea breathing for 10 s, camera held at the very first frame
 export const SKY_FRAMES = 300;
-const FixedRig: React.FC = () => { const {camera} = useThree(); const c = camAt(0); camera.position.set(...c.p); camera.lookAt(...c.l); (camera as THREE.PerspectiveCamera).fov = 40; camera.updateProjectionMatrix(); return null; };
+const FixedRig: React.FC = () => { const {camera} = useThree(); const c = camAt(0); camera.position.set(...c.p); camera.lookAt(c.l[0], c.l[1] + 22, c.l[2]); (camera as THREE.PerspectiveCamera).fov = 40; camera.updateProjectionMatrix(); return null; };
 export const SkyOnly: React.FC = () => {
   const f = useCurrentFrame(); const t = f / LR_FPS;
   return (
