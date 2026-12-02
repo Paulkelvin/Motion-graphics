@@ -90,6 +90,9 @@ Run the same measurements on my render and on the reference, then check: cut fra
 - **gl-transitions** (MIT GLSL transitions) ported into Remotion's custom transition API.
 - No tool found that turns a video into editable motion graphics automatically. Our measure-then-rebuild pipeline is the gap-filler.
 
+### 12. Build-side gates (from win4r/video-director, adopted; see docs/video-director-adoption.md)
+After the study, before and after building: write one `timeline.json` (every beat in seconds, cue, transition + reason, sound); choose the **dials** (clock, continuity mode, register, text policy); apply the **reads model** (shot length = time to find, understand, register each read); run `third_party/video-director/scripts/check_timeline.py` (0 errors) before code and `qa_video.py` on every render (frame 0, flashes, pops, frozen stretches, loudness and true peak, silence before the payoff, loop seam); check the ban list of AI-default looks; have a fresh critic agent review the contact sheets before the user sees anything; log DECISIONs; keep FACTS.md for every on-screen number.
+
 ---
 
 ## TOOLS ALREADY BUILT IN THIS REPOSITORY (so the next study starts fast)
