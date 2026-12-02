@@ -296,3 +296,7 @@ Append here as we learn. One line per finding: date, source video, observation, 
 - Target output: rendered video (Remotion) only, or also an interactive web version (GSAP)?
 - Aspect ratio / resolution target (likely 9:16, 1080x1920 for reels).
 - Is the voiceover/music to be reused, replaced, or recreated?
+
+
+## Pointer
+The updated, reusable study prompt lives in `docs/video-study-prompt.md`.
