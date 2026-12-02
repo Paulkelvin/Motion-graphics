@@ -30,3 +30,6 @@ Each entry: what it is -> how we measured it -> how we build it -> where the cod
 
 ## Motion log
 Full per-move analysis (what / why then / how, parameters, when NOT to use) is in `docs/studies/magnatesmedia-motion-log.md`, with per-frame data in `docs/studies/magnatesmedia_motion6.csv`. Read section 3 (the decision checklist) before placing any camera move.
+
+## From the OpenAI documentary study (see docs/studies/openai-doc-study.md)
+Chapter ritual (fade -> hex tunnel -> 3D logo -> metal title), chatbot-UI chapter card, polaroid card drop-in/drift/exit, card-to-fullscreen dive, handwritten labels with drawn arrows, foreground-object wipes (leaves/door/head), window pull-back to a facade, fire-on-money, hologram brain bloom, teal->red colour flip, slot-machine letter flip, tilted-text straighten, grid-of-cards stagger, lower-third tags (3D on a table), ink-stain portrait mask, tweet card + highlight sweep. 28 transitions catalogued with mechanism, why, and build notes.
