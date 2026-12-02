@@ -291,6 +291,7 @@ Append here as we learn. One line per finding: date, source video, observation, 
 - 2026-11 (ref1): Laplacian sharpness, optical-flow zoom and phase-correlation pan are unreliable under heavy blur/occlusion; use area, edge position and colour statistics instead.
 - 2026-11: verification pattern that works: replay measured per-frame series on neutral plates, re-measure with the same code, compare series (8/8 within 8% RMSE). Run `scripts/selftest.sh` (17/17) and `scripts/verify_kit.py` after any change to `va/`.
 - 2026-11: ground-truth clip (Remotion) used to calibrate: spring zeta/omega and bezier curves are recoverable to within a few %; fade-ins must not be read as scale pops; tails of ease-outs are unobservable.
+- 2026-12 (MH370 / Lantern Rider): too-fast edit (17 shots in 20 s, 17 %/s zooms) was a measurable failure; compare cuts/s and zoom %/s of my render to the reference. Seams between a painted sky and 3D ground need a shared horizon haze and a backdrop that rides the camera. Portal transitions (mask + scale from an object) are the study video's signature move; a crossfade is not a substitute.
 
 ## 10. Open questions
 - Target output: rendered video (Remotion) only, or also an interactive web version (GSAP)?

@@ -1,4 +1,4 @@
-# The Video Study Prompt (v2, updated after the MH370 and Lantern Rider work)
+# The Video Study Prompt (v3: now includes the full pipeline, the verification loop and external tools)
 
 Use this when you send a video and want it studied so it can be rebuilt (or something in its style built). Paste it with the video, or just say "use the video study prompt".
 
@@ -61,6 +61,34 @@ For each element, label it **A** (I can build it exactly in code: Remotion, thre
 4. Feasibility table (A/B/C/D) and verdict.
 5. What I need from you.
 6. Build plan and the "different on purpose" twist.
+
+### 8. Run it as a staged pipeline, files between stages (this is how "deep" is guaranteed)
+Each stage writes to `analysis/<id>/` so nothing lives only in my head. Full detail: `docs/video-analysis-playbook.md`.
+`ingest` -> `cuts` (+contact sheet) -> `audio` (+words, onsets, stems) -> `sync` (cut vs word/beat/onset in ms) -> `visual` (palette, OCR, grain, vignette) -> `activity` (where motion happens) -> `track` (element x/y/scale/rotation/opacity per frame, **easing fitted** to bezier or spring) -> `transitions` (per-frame A/B blend, mask size, blur, wipe; technique ranked, **then named by looking at the frame strip**) -> `spec` (`style-spec.json`: tokens, scene table, transition catalogue, ranked uncertainty) -> build -> `compare`.
+Do motion and transitions **one scene / one transition at a time**; judgement sections (feel, premium list) come last, from the files.
+
+### 9. Verify with numbers before saying "it matches"
+Run the same measurements on my render and on the reference, then check: cut frames within +/-1 frame; element curves RMSE under 2 % of the frame; SSIM on motion-critical frames; palette delta; audio onsets within 1-2 frames; loudness within a few dB; **plus** the checks that burned us: cuts per second, zoom %/s per shot, mean brightness, texture strength, type size, and seams (horizon lines, pasted edges). Render a side-by-side at identical moments and look at it. Failing metric -> re-inspect those frames only -> fix the spec -> re-render.
+
+### 10. Lessons already learned (apply them, don't relearn them)
+- Looking at frames misled me before (a "focus pull", a "whip"). Numbers corrected each. Measure first.
+- Check frame cadence first (20 fps look inside 30 fps).
+- A detector tuned on clean clips misses cuts on grainy footage; use content-change with confirmation by eye.
+- Eased tails are unobservable; snap fitted curves to named presets within 2.5 %.
+- Pace is relative to the reference. I overshot to 17 shots in 20 s (too fast), then fixed to about 0.6 cuts/s. Camera moves of 17 %/s felt frantic when the reference sits under 2 %/s. Measure my own render the same way.
+- "Picture out of picture" is a mask plus a scale from an object in the current shot; build it, don't approximate with a crossfade.
+- A pasted sky/ground seam kills realism: make backdrops ride the camera, share one horizon haze, and match fog to the painted horizon colour.
+- Anything that can vanish (a small subject, fog, glow overlays) needs an explicit visibility check across the whole shot.
+- Loudness: measure peak after encoding (AAC overshoots), and a limiter's auto-level can raise the peak.
+- Verify the file plays where the user watches it (their phone viewer may mute or fail to load); send audio separately if in doubt.
+
+### 11. External tools worth using (found by research, not yet adopted; check licences)
+- **TransNet V2** (shot-boundary neural net, PyTorch port on PyPI) as a second opinion on cuts.
+- **Gemini API video understanding** (timestamps, on-screen text, audio+visual): a semantic cross-check for "what is happening"; default sampling is about 1 fps, so use a higher frame rate for fast cuts, and treat its output as a claim to verify.
+- **Segment-Anything-based rotoscoping** (e.g. Sammie-Roto) to get real silhouettes for matte transitions.
+- **remotion-dev/skills** (official agent skills) and **video-shotcraft** (a library of motion-recipe cards for Remotion) as a recipe library to borrow patterns from.
+- **gl-transitions** (MIT GLSL transitions) ported into Remotion's custom transition API.
+- No tool found that turns a video into editable motion graphics automatically. Our measure-then-rebuild pipeline is the gap-filler.
 
 ---
 
