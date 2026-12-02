@@ -7,15 +7,15 @@ import words from '../../public/dance/words.json';
 
 // THE DANCING PLAGUE OF 1518: vertical reel, 1080x1920, 30 fps. Every move is timed to the narration (public/dance/words.json).
 export const DANCE_FPS = 30, DANCE_FRAMES = 1740, DW = 1080, DH = 1920;
-const {fontFamily: HAND} = loadCaveat('normal', {weights: ['600', '700'], subsets: ['latin']});
-const {fontFamily: FELL} = loadFell('normal', {weights: ['400'], subsets: ['latin']});
-const {fontFamily: CORM} = loadCormorant('normal', {weights: ['600', '700'], subsets: ['latin']});
+export const {fontFamily: HAND} = loadCaveat('normal', {weights: ['600', '700'], subsets: ['latin']});
+export const {fontFamily: FELL} = loadFell('normal', {weights: ['400'], subsets: ['latin']});
+export const {fontFamily: CORM} = loadCormorant('normal', {weights: ['600', '700'], subsets: ['latin']});
 
-const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const sine = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));              // ease in-out (camera)
-const out = (x: number) => 1 - Math.pow(1 - clamp(x), 4);                          // ease out (arrivals)
-const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const sine = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));              // ease in-out (camera)
+export const out = (x: number) => 1 - Math.pow(1 - clamp(x), 4);                          // ease out (arrivals)
+export const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const W = (s: string) => (words as [string, number, number][]).find((w) => w[0].replace(/[^\w']/g, '').toLowerCase() === s.toLowerCase());
 
 // ---------------------------------------------------------------- a plate placed on screen: focal point (fx,fy) in plate fractions sits at screen fractions (sx,sy), scale s relative to cover-by-height
@@ -40,7 +40,7 @@ const PHRASES = (() => {
   ws.forEach((w, i) => { cur.push(w); const end = /[.?:]$/.test(w[0]) || (/,$/.test(w[0]) && cur.length >= 3) || cur.length >= 6; if (end || i === ws.length - 1) { out_.push({text: cur.map((x) => x[0]).join(' '), a: cur[0][1], b: cur[cur.length - 1][2]}); cur = []; } });
   return out_;
 })();
-const Caption: React.FC<{t: number}> = ({t}) => {
+export const Caption: React.FC<{t: number}> = ({t}) => {
   const p = PHRASES.find((q) => t >= q.a - 0.05 && t < q.b + 0.35); if (!p) return null;
   const k = out(seg(t, p.a - 0.05, p.a + 0.22)), fade = 1 - seg(t, p.b + 0.1, p.b + 0.35);
   return (
@@ -49,7 +49,7 @@ const Caption: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------------------------------------------------------------- handwriting that is "written": revealed left to right with a soft edge
-const Ink: React.FC<{text: string; x: number; y: number; size: number; rot?: number; t: number; a: number; b: number; color?: string; family?: string}> = ({text, x, y, size, rot = 0, t, a, b, color = '#fff0cf', family = HAND}) => {
+export const Ink: React.FC<{text: string; x: number; y: number; size: number; rot?: number; t: number; a: number; b: number; color?: string; family?: string}> = ({text, x, y, size, rot = 0, t, a, b, color = '#fff0cf', family = HAND}) => {
   const k = seg(t, a, b); if (k <= 0) return null; const fadeOut = 1;
   return <div style={{position: 'absolute', left: x, top: y, fontFamily: family, fontWeight: 700, fontSize: size, color, whiteSpace: 'nowrap', transform: `rotate(${rot}deg)`, transformOrigin: '0 50%', opacity: fadeOut, WebkitMaskImage: `linear-gradient(90deg, #000 ${k * 108 - 8}%, transparent ${k * 108 + 2}%)`, maskImage: `linear-gradient(90deg, #000 ${k * 108 - 8}%, transparent ${k * 108 + 2}%)`, textShadow: '0 0 22px rgba(255,190,90,0.55), 0 4px 14px rgba(0,0,0,0.85)'}}>{text}</div>;
 };
@@ -85,7 +85,7 @@ const Dancer: React.FC<{t: number}> = ({t}) => {                                
     </AbsoluteFill>
   );
 };
-const Cloak: React.FC<{t: number}> = ({t}) => {                                  // 13.3-15.9 a hooded foreground figure crosses the lens and hides the cut
+export const Cloak: React.FC<{t: number}> = ({t}) => {                                  // 13.3-15.9 a hooded foreground figure crosses the lens and hides the cut
   const k = seg(t, 13.25, 15.75); if (k <= 0 || k >= 1) return null; const x = lerp(1900, -2000, sine(k) * 0.5 + k * 0.5);
   return (
     <div style={{position: 'absolute', left: x, top: -80, width: 1700, height: DH + 160, filter: 'blur(18px)'}}>
@@ -109,7 +109,7 @@ const Crowd: React.FC<{t: number}> = ({t}) => {                                 
     </AbsoluteFill>
   );
 };
-const Panel: React.FC<{t: number}> = ({t}) => {                                  // 21.1-21.95 a dark wooden panel slides across (hides the jump to the council room)
+export const Panel: React.FC<{t: number}> = ({t}) => {                                  // 21.1-21.95 a dark wooden panel slides across (hides the jump to the council room)
   const inK = seg(t, 21.12, 21.52), outK = seg(t, 21.52, 21.95); if (t < 21.1 || t > 21.97) return null;
   const x = t < 21.52 ? lerp(DW + 40, 0, out(inK)) : lerp(0, -DW - 60, sine(outK));
   return <div style={{position: 'absolute', left: x, top: 0, width: DW + 40, height: DH, background: 'repeating-linear-gradient(0deg, #2a190d 0 7px, #34200f 7px 13px, #22140a 13px 21px)', boxShadow: '0 0 90px rgba(0,0,0,0.9)', filter: 'blur(1.2px)'}} />;
@@ -151,12 +151,12 @@ const Guild: React.FC<{t: number}> = ({t}) => {                                 
   );
 };
 export const beats = (() => { const b: number[] = []; let t = 30.15, iv = 0.8; while (t < 32.9) { b.push(t); iv *= 0.95; t += iv; } return b; })();
-const Shoes: React.FC<{t: number}> = ({t}) => {                                  // 30.0-32.9 P8 hard cut, heartbeat pulse, red grade
+export const Shoes: React.FC<{t: number}> = ({t}) => {                                  // 30.0-32.9 P8 hard cut, heartbeat pulse, red grade
   let pulse = 0; for (const b of beats) { const d = t - b; if (d >= 0 && d < 0.35) pulse = Math.max(pulse, Math.exp(-d * 11) * Math.sin(Math.min(1, d / 0.05) * Math.PI / 2)); }
   const cam: Cam = {s: lerp(1.0, 1.1, sine(seg(t, 30.0, 33.0))) * (1 + 0.022 * pulse), fx: 0.5, fy: 0.62};
   return <AbsoluteFill><PlateImg src="P8" ar={AR_P} cam={cam} style={{filter: `brightness(${1 + 0.1 * pulse}) saturate(1.1)`}} /></AbsoluteFill>;
 };
-const Parchment: React.FC<{t: number}> = ({t}) => {                              // 32.5-35.4 P7 made in code; the red X is drawn on "banned"
+export const Parchment: React.FC<{t: number}> = ({t}) => {                              // 32.5-35.4 P7 made in code; the red X is drawn on "banned"
   if (t < 32.45 || t > 35.5) return null;
   const rise = out(seg(t, 32.5, 33.15)), gone = sine(seg(t, 34.85, 35.45)); const y = (1 - rise) * DH, x = -gone * (DW + 80);
   const x1 = seg(t, 33.45, 33.85), x2 = seg(t, 33.8, 34.2); const sealK = 1 + 0.04 * Math.sin(t * 9);
@@ -182,7 +182,7 @@ const Wagons: React.FC<{t: number}> = ({t}) => {                                
   const k = sine(seg(t, 34.85, 41.5)); const cam: Cam = {s: lerp(1.05, 1.32, k), fx: lerp(0.62, 0.34, k), fy: lerp(0.58, 0.5, k)};
   return <AbsoluteFill><PlateImg src="P9" ar={AR_P} cam={cam} style={{filter: `brightness(${lerp(0.9, 1.14, seg(t, 39.6, 41.4))}) saturate(${lerp(0.9, 1.1, seg(t, 39.6, 41.4))})`}} /></AbsoluteFill>;
 };
-const Fog: React.FC<{t: number; a: number}> = ({t, a}) => (
+export const Fog: React.FC<{t: number; a: number}> = ({t, a}) => (
   <AbsoluteFill style={{opacity: a, mixBlendMode: 'screen'}}>
     {[0, 1, 2, 3].map((i) => <div key={i} style={{position: 'absolute', left: ((t * (14 + i * 6) + i * 330) % 1500) - 400, top: 760 + i * 190, width: 900, height: 340, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(220,230,235,0.5), rgba(220,230,235,0))', filter: 'blur(40px)'}} />)}
   </AbsoluteFill>

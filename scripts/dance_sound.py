@@ -69,6 +69,8 @@ p = pluck(293.66, 3.8, 0.4); put(p / (np.abs(p).max() + 1e-9), 53.0, 0.10, bed)
 # 9) the dive back to the dancer (52.2-53.05) soft whoosh; opening dive 4.0-4.9 too
 for a, b in ((4.0, 4.9), (52.2, 53.05)):
     mm = 0.5 - 0.5 * np.cos(np.pi * np.clip((t - a) / (b - a), 0, 1)); s2 = np.gradient(mm) * SR; s2 = s2 / (s2.max() + 1e-9); fx += band(nz, 250, 2200) * s2 ** 1.3 * 0.12
+# 9b) the sideways whip from the square into the guildhall (27.15-27.65)
+mw = 0.5 - 0.5 * np.cos(np.pi * np.clip((t - 27.15) / 0.5, 0, 1)); s3 = np.gradient(mw) * SR; s3 = s3 / (s3.max() + 1e-9); fx += band(nz, 350, 3200) * s3 ** 1.4 * 0.2
 # voice
 v, _ = librosa.load("inputs/dance/voice/take1.mp3", sr=SR, mono=True); voice = np.zeros(N); voice[: len(v)] = v[:N]
 venv = np.sqrt(np.clip(lowp(voice ** 2, 6), 0, None)); venv = venv / (venv.max() + 1e-9); duck = 1 - 0.55 * np.clip(venv * 3.2, 0, 1)
