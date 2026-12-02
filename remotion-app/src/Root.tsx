@@ -9,6 +9,7 @@ import {Chunk1B, C1B_FRAMES} from './chunk1/Chunk1b';
 import {Chunk1C, C1C_FRAMES} from './chunk1/Chunk1c';
 import {OrbitRing, ORBIT_FRAMES} from './chunk1/OrbitRing';
 import {Starry, STARRY_FRAMES, STARRY_FPS, SW, SH} from './starry/Starry';
+import {LanternRider, LR_FRAMES, LR_FPS, LR_W, LR_H} from './starry/LanternRider';
 
 const empty: Spec = {meta: {fps: 30, width: 1080, height: 1920, durationInFrames: 30}, scenes: [], elements: []};
 
@@ -20,6 +21,7 @@ export const Root: React.FC = () => (
     <Composition id="Chunk1C" component={Chunk1C} durationInFrames={C1C_FRAMES} fps={30} width={720} height={1280} />
     <Composition id="OrbitRing" component={OrbitRing} durationInFrames={ORBIT_FRAMES} fps={30} width={720} height={1280} />
     <Composition id="Starry" component={Starry} durationInFrames={STARRY_FRAMES} fps={STARRY_FPS} width={SW} height={SH} />
+    <Composition id="LanternRider" component={LanternRider} durationInFrames={LR_FRAMES} fps={LR_FPS} width={LR_W} height={LR_H} />
     <Composition id="KitDemo" component={Kit} durationInFrames={KIT_FRAMES} fps={30} width={720} height={1280} />
     <Composition id="StyleDriven" component={StyleDriven} durationInFrames={30} fps={30} width={1080} height={1920}
       defaultProps={empty}

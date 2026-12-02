@@ -1,6 +1,6 @@
 """Painterly finish for the Starry ride: soft oil-paint stylization, speed blur on the street, canvas grain, light vignette; then a synthesized soundtrack."""
 import sys, subprocess, numpy as np, cv2, soundfile as sf
-SRC, OUT = "out/starry_clean.mp4", "out/starry_ride.mp4"; FPS = 30
+SRC, OUT = (sys.argv[1] if len(sys.argv) > 1 else "out/starry_clean.mp4"), (sys.argv[2] if len(sys.argv) > 2 else "out/starry_ride.mp4"); FPS = 30
 cap = cv2.VideoCapture(SRC); W, H = int(cap.get(3)), int(cap.get(4)); N = int(cap.get(7))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); cx, cy = W / 2, H * 0.52
 rad = np.hypot((xx - cx) / (W / 2), (yy - cy) / (H / 2)); vig = (1 - 0.28 * np.clip(rad - 0.45, 0, 1) ** 1.4)[..., None]
@@ -16,7 +16,7 @@ def flow_paint(img, steps=5, step=2.0, sigma=5):
         for sg in (-1, 1): acc += cv2.remap(f, mx + sg * s_ * step * dx, my + sg * s_ * step * dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); n += 1
     out = 0.62 * (acc / n) + 0.38 * f
     hsv = cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32); hsv[..., 1] = np.clip(hsv[..., 1] * 1.08, 0, 255); out = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
-    lum = out.max(axis=2, keepdims=True); bright = np.clip((lum - 190) / 65, 0, 1) * out; bloom = cv2.GaussianBlur(bright, (0, 0), 14) * 0.9 + cv2.GaussianBlur(bright, (0, 0), 4) * 0.35
+    lum = out.max(axis=2, keepdims=True); bright = np.clip((lum - 225) / 30, 0, 1) * out; bloom = cv2.GaussianBlur(bright, (0, 0), 12) * 0.5 + cv2.GaussianBlur(bright, (0, 0), 4) * 0.2
     return out + bloom
 
 def speed(t):                                                       # 0 -> 1 as the camera drops into the street and rushes, easing off near the bike
