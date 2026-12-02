@@ -41,10 +41,14 @@ const PHRASES = (() => {
   return out_;
 })();
 export const Caption: React.FC<{t: number}> = ({t}) => {
-  const p = PHRASES.find((q) => t >= q.a - 0.05 && t < q.b + 0.35); if (!p) return null;
-  const k = out(seg(t, p.a - 0.05, p.a + 0.22)), fade = 1 - seg(t, p.b + 0.1, p.b + 0.35);
+  // steady captions: a phrase stays until the next one begins when the gap is short (no blinking); a pause longer than 0.7 s lets it fade
+  let idx = -1; for (let i = 0; i < PHRASES.length; i++) if (t >= PHRASES[i].a - 0.05) idx = i;
+  if (idx < 0) return null; const p = PHRASES[idx], nx = PHRASES[idx + 1]; const gap = nx ? nx.a - p.b : 9;
+  const holdEnd = gap < 0.7 ? nx.a - 0.05 : p.b + 0.45;
+  if (t > holdEnd + 0.25) return null;
+  const k = out(seg(t, p.a - 0.05, p.a + 0.2)), fade = 1 - seg(t, holdEnd, holdEnd + 0.25);
   return (
-    <div style={{position: 'absolute', left: 60, width: DW - 120, top: 1440, textAlign: 'center', fontFamily: CORM, fontWeight: 700, fontSize: 70, lineHeight: 1.08, color: '#fff6e4', opacity: k * fade, transform: `translateY(${(1 - k) * 18}px)`, textShadow: '0 3px 16px rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.8)'}}>{p.text}</div>
+    <div style={{position: 'absolute', left: 60, width: DW - 120, top: 1440, textAlign: 'center', fontFamily: CORM, fontWeight: 700, fontSize: 70, lineHeight: 1.08, color: '#fff6e4', opacity: k * fade, transform: `translateY(${(1 - k) * 14}px)`, textShadow: '0 3px 16px rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.8)'}}>{p.text}</div>
   );
 };
 

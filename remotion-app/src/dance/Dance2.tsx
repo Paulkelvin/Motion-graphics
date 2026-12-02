@@ -120,7 +120,7 @@ const Wagons2: React.FC<{t: number}> = ({t}) => {                              /
 };
 const Dawn2: React.FC<{t: number}> = ({t}) => {                                // 41.3-45.7 P10: the camera drifts down the empty street toward the shoe
   const k = sine(seg(t, 41.3, 45.9)); const cam = {d: mixc(0.88, 0.5, k), x: mixc(-0.04, 0.0, k), y: mixc(0.03, -0.14, k)};
-  return <AbsoluteFill style={{filter: `brightness(${lerp(1.06, 0.96, seg(t, 41.3, 42.4))}) contrast(1.06)`}}><Scene cam={cam}><Layer plate="P10" ar={AR_P} amp={0.5} /></Scene><Fog t={t} a={0.3} /></AbsoluteFill>;
+  return <AbsoluteFill style={{opacity: sine(seg(t, 41.28, 41.6)), filter: `brightness(${lerp(1.02, 0.96, seg(t, 41.3, 42.4))}) contrast(1.06)`}}><Scene cam={cam}><Layer plate="P10" ar={AR_P} amp={0.5} /></Scene><Fog t={t} a={0.3} /></AbsoluteFill>;
 };
 const Theory2: React.FC<{t: number}> = ({t}) => {                              // 45.6-53.05 P1 again, then the walk to the dancer
   const a = sine(seg(t, 45.6, 52.3)), b = sine(seg(t, 51.4, 53.05));
@@ -137,7 +137,7 @@ export const Dance2: React.FC = () => {
   const f = useCurrentFrame(); const t = f / 30;
   const redA = t < 29.95 ? 0 : t < 30.6 ? 0.34 * seg(t, 29.95, 30.6) : t < 34.7 ? 0.34 : 0.34 * (1 - seg(t, 34.7, 36.2));
   const flash = t >= 30.0 && t < 30.14 ? 0.55 * (1 - (t - 30.0) / 0.14) : 0;
-  const lightLeak = clamp(1 - Math.abs(t - 41.4) / 0.4) * 0.38; const fadeOut = seg(t, 56.55, 57.7);
+  const lightLeak = 0; const fadeOut = seg(t, 56.55, 57.7);
   // 27.15-27.65: lateral slide with blur from the window shot into the guildhall (a camera whip, not an iris)
   const sl = sine(seg(t, 27.15, 27.65)); const slideOut = t >= 27.15 && t < 27.7;
   return (
@@ -160,8 +160,25 @@ export const Dance2: React.FC = () => {
       <AbsoluteFill style={{background: 'rgb(150,10,6)', opacity: redA * 0.4, mixBlendMode: 'multiply'}} />
       <AbsoluteFill style={{background: '#fff', opacity: flash}} />
       <AbsoluteFill style={{background: 'rgb(255,226,170)', opacity: lightLeak, mixBlendMode: 'screen'}} />
+      <Label t={t} a={2.75} b={3.9} text="Strasbourg" x={110} y={330} size={150} rot={-4} path="M 470 520 C 620 560 700 640 720 760" head="M 690 735 L 722 768 L 744 726" />
+      <Label t={t} a={22.1} b={23.6} text="the doctors" x={90} y={250} size={140} rot={-5} path="M 330 420 C 300 560 260 700 250 840" head="M 222 806 L 250 846 L 284 806" />
+      <Label t={t} a={27.75} b={29.3} text="musicians" x={560} y={760} size={130} rot={4} path="M 620 880 C 560 960 470 1040 430 1130" head="M 436 1090 L 428 1134 L 470 1124" />
       <Caption t={t} />
       <AbsoluteFill style={{background: '#000', opacity: fadeOut}} />
+    </AbsoluteFill>
+  );
+};
+
+// handwritten labels that point at what the narration names
+export const Label: React.FC<{t: number; a: number; b: number; text: string; x: number; y: number; size?: number; rot?: number; path: string; head: string}> = ({t, a, b, text, x, y, size = 130, rot = -4, path, head}) => {
+  const vis = seg(t, a, a + 0.12) * (1 - seg(t, b, b + 0.4)); if (vis <= 0.001) return null; const w = seg(t, a, a + 0.9), ar = seg(t, a + 0.7, a + 1.2);
+  return (
+    <AbsoluteFill style={{opacity: vis}}>
+      <Ink text={text} x={x} y={y} size={size} rot={rot} t={t} a={a} b={a + 0.9} />
+      <svg width={DW} height={DH} style={{position: 'absolute', left: 0, top: 0}}>
+        <path d={path} fill="none" stroke="#fff0cf" strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ar} style={{filter: 'drop-shadow(0 0 10px rgba(255,170,70,0.7))'}} />
+        <path d={head} fill="none" stroke="#fff0cf" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" opacity={seg(ar, 0.85, 1)} />
+      </svg>
     </AbsoluteFill>
   );
 };
