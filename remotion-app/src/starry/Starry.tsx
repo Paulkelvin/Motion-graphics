@@ -39,6 +39,12 @@ const camAt = (t: number) => {
 // the cyclist: ahead of the camera on the street, moving away at 7.5 m/s
 const bikeAt = (t: number) => ({z: -45 - 7.5 * (t - 6.0), x: 0.9 * Math.sin(0.55 * t)});
 
+const useTex = (names: string[], rep: [number, number][] = []) => {
+  const tex = useLoader(THREE.TextureLoader, names.map((n) => staticFile(`starry/${n}`)));
+  tex.forEach((t, i) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep[i]) t.repeat.set(rep[i][0], rep[i][1]); });
+  return tex;
+};
+const useGlowTex = () => useMemo(() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!; const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }, []);
 // ---------------------------------------------------------------- stroke texture (oil-paint-like short strokes), generated once
 const strokeTexture = (seed: number, tints: string[], horizontal = 0.5) => {
   const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d')!; const r = mulberry(seed);
@@ -87,20 +93,23 @@ class MB {
 }
 
 // ---------------------------------------------------------------- the village (houses, lit windows, lamps, church)
-const WALLS = ['#5f6f9a', '#6a7cab', '#4e5e86', '#74809c', '#58688f', '#7b86a6'].map((c) => new THREE.Color(c));
+const WALLS = ['#5c699e', '#6674a8', '#525f92', '#6c7699', '#5a6699', '#757ea4'].map((c) => new THREE.Color(c));
 const ROOFS = ['#8e2a2c', '#b5562a', '#27506a', '#2f6560', '#7a2a38', '#22346a', '#a05a2c', '#3a4a80'].map((c) => new THREE.Color(c));
+const BUCKET = 14, NB = 12;
 const buildVillage = () => {
-  const r = mulberry(11); const walls = new MB(), roofs = new MB(), glass = new MB(); const lamps: [number, number, number][] = [];
+  const r = mulberry(11); const walls = new MB(), roofs = new MB(), trim = new MB(); const glass = [...Array(NB)].map(() => new MB()); const lamps: [number, number, number][] = [];
+  const bk = (z: number) => clamp(Math.floor((46 - z) / BUCKET), 0, NB - 1);
   const house = (x: number, z: number, w: number, d: number, h: number, ridgeZ: boolean) => {
     walls.box(x, 0, z, w, h, d, WALLS[Math.floor(r() * WALLS.length)]);
     roofs.gable(x, h, z, w, d, 2.2 + r() * 2.2, ROOFS[Math.floor(r() * ROOFS.length)], ridgeZ);
-    const side = x < 0 ? 1 : -1;                                              // windows face the street
-    const xf = x + side * (w / 2 + 0.05);
-    for (let wz = z - d / 2 + 1.6; wz < z + d / 2 - 1; wz += 2.6) for (const wy of [1.8, h - 2.4]) if (r() < 0.62) {
+    const side = x < 0 ? 1 : -1; const xf = x + side * (w / 2 + 0.04);
+    for (let wz = z - d / 2 + 1.6; wz < z + d / 2 - 1; wz += 2.6) for (const wy of [1.8, h - 2.5]) if (r() < 0.66) {
       const warm = new THREE.Color(r() < 0.75 ? '#ffb23d' : '#ffd86a'); const sz = 0.55, sy = 0.8;
-      glass.quad([xf, wy, wz - sz], [xf, wy, wz + sz], [xf, wy + 2 * sy, wz + sz], [xf, wy + 2 * sy, wz - sz], warm, 1.1, 0.5, 0.5, 'zy');
+      trim.quad([xf, wy - 0.18, wz - sz - 0.2], [xf, wy - 0.18, wz + sz + 0.2], [xf, wy + 2 * sy + 0.18, wz + sz + 0.2], [xf, wy + 2 * sy + 0.18, wz - sz - 0.2], new THREE.Color('#1c2038'), 1, 0.5, 0.5, 'zy');   // dark frame
+      glass[bk(wz)].quad([xf + side * 0.02, wy, wz - sz], [xf + side * 0.02, wy, wz + sz], [xf + side * 0.02, wy + 2 * sy, wz + sz], [xf + side * 0.02, wy + 2 * sy, wz - sz], warm, 1.15, 0.5, 0.5, 'zy');
     }
-    if (r() < 0.3) lamps.push([x + side * (w / 2 + 0.7), 3.2, z + (r() - 0.5) * d]);
+    if (r() < 0.45) { const dz = z + (r() - 0.5) * (d - 3); trim.quad([xf, 0, dz - 0.55], [xf, 0, dz + 0.55], [xf, 2.3, dz + 0.55], [xf, 2.3, dz - 0.55], new THREE.Color('#2a1c22'), 1, 0.5, 0.5, 'zy'); }
+    if (r() < 0.32) lamps.push([x + side * (w / 2 + 0.7), 3.2, z + (r() - 0.5) * d]);
   };
   for (let z = 44; z > -108; z -= 8.2) {
     const plaza = z < 0 && z > -58;
@@ -110,59 +119,58 @@ const buildVillage = () => {
       house(s * off, z + (r() - 0.5) * 1.5, w, d, h, r() < 0.7);
     }
   }
-  // outer rows so the top-down views read as a town
-  for (let z = 50; z > -100; z -= 9) for (const s of [-1, 1]) for (const k of [1, 2]) house(s * (14 + k * 11 + r() * 3), z + r() * 3, 7 + r() * 3, 7 + r() * 3, 5 + r() * 4, r() < 0.5);
-  // church at the end of the street
-  walls.box(0, 0, -115, 12, 18, 12, new THREE.Color('#8a94b8')); roofs.gable(0, 18, -115, 12, 12, 7, new THREE.Color('#3a4f8a'), true);
-  walls.box(0, 18, -115, 4.4, 14, 4.4, new THREE.Color('#9aa4c6')); roofs.gable(0, 32, -115, 4.4, 4.4, 12, new THREE.Color('#2c3c70'), false);
-  for (const wy of [6, 10, 14]) glass.quad([-1.2, wy, -108.9], [1.2, wy, -108.9], [1.2, wy + 2.4, -108.9], [-1.2, wy + 2.4, -108.9], new THREE.Color('#ffd070'), 1.2, 0.5, 0.5, 'xy');
-  return {walls: walls.geo(), roofs: roofs.geo(), glass: glass.geo(), lamps};
+  for (let z = 50; z > -100; z -= 9) for (const s of [-1, 1]) for (const k of [1, 2]) house(s * (18 + k * 11 + r() * 3), z + r() * 3, 7 + r() * 3, 7 + r() * 3, 5 + r() * 4, r() < 0.5);
+  walls.box(0, 0, -115, 12, 18, 12, new THREE.Color('#9aa4c8')); roofs.gable(0, 18, -115, 12, 12, 7, new THREE.Color('#3a4f8a'), true);
+  walls.box(0, 18, -115, 4.4, 14, 4.4, new THREE.Color('#aab4d6')); roofs.gable(0, 32, -115, 4.4, 4.4, 12, new THREE.Color('#2c3c70'), false);
+  for (const wy of [6, 10, 14]) glass[11].quad([-1.2, wy, -108.9], [1.2, wy, -108.9], [1.2, wy + 2.4, -108.9], [-1.2, wy + 2.4, -108.9], new THREE.Color('#ffd070'), 1.2, 0.5, 0.5, 'xy');
+  return {walls: walls.geo(), roofs: roofs.geo(), trim: trim.geo(), glass: glass.map((g) => g.geo()), lamps};
 };
 
-const Glow: React.FC<{p: [number, number, number]; s: number; color?: string; o?: number}> = ({p, s, color = '#ffd36a', o = 0.9}) => {
-  const tex = useMemo(() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!; const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }, []);
-  return <sprite position={p} scale={[s, s, 1]}><spriteMaterial map={tex} color={color} transparent opacity={o} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} /></sprite>;
-};
-
-const Village: React.FC<{fade: number}> = ({fade}) => {
-  const v = useMemo(buildVillage, []);
-  const stroke = useMemo(() => strokeTexture(5, ['#ffffff', '#cfe0ff', '#fff2c0', '#8fa6e0', '#3a4a80', '#2a3560']), []);
-  const roofTex = useMemo(() => strokeTexture(9, ['#ffffff', '#ffd8c0', '#c0d0ff', '#401820', '#203050'], 0.2), []);
-  const o = clamp(fade);
+const Glow: React.FC<{p: [number, number, number]; s: number; color?: string; o?: number; tex: THREE.Texture}> = ({p, s, color = '#ffd36a', o = 0.9, tex}) => (
+  <sprite position={p} scale={[s, s, 1]}><spriteMaterial map={tex} color={color} transparent opacity={o} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} /></sprite>
+);
+// the lantern's light front: sweeps down the street while the camera descends, then rides with the cyclist
+const frontZ = (t: number) => (t < 3 ? 80 : t < 6 ? lerp(80, -45, sm((t - 3) / 3)) : bikeAt(t).z);
+const Village: React.FC<{fade: number; t: number}> = ({fade, t}) => {
+  const v = useMemo(buildVillage, []); const [wallT, roofT] = useTex(['wall.png', 'roof.png'], [[1, 1], [1, 1]]); const gt = useGlowTex();
+  const o = clamp(fade); const zf = frontZ(t);
   return (
     <group>
-      <mesh geometry={v.walls}><meshBasicMaterial vertexColors map={stroke} transparent opacity={o} /></mesh>
-      <mesh geometry={v.roofs}><meshBasicMaterial vertexColors map={roofTex} transparent opacity={o} side={THREE.DoubleSide} /></mesh>
-      <mesh geometry={v.glass}><meshBasicMaterial vertexColors transparent opacity={o} fog={false} side={THREE.DoubleSide} /></mesh>
-      {v.lamps.map((p, i) => <Glow key={i} p={p} s={5} o={0.75 * o} />)}
-      <Glow p={[0, 46, -115]} s={36} color="#fffbe0" o={o} />
+      <mesh geometry={v.walls}><meshBasicMaterial vertexColors map={wallT} transparent opacity={o} /></mesh>
+      <mesh geometry={v.roofs}><meshBasicMaterial vertexColors map={roofT} transparent opacity={o} side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={v.trim}><meshBasicMaterial vertexColors transparent opacity={o} side={THREE.DoubleSide} /></mesh>
+      {v.glass.map((g, k) => { const zc = 46 - (k + 0.5) * BUCKET; const a = clamp((zc + 8 - zf) / 16); return <mesh key={k} geometry={g}><meshBasicMaterial vertexColors transparent opacity={o * (0.28 + 0.72 * sm(a))} fog={false} side={THREE.DoubleSide} /></mesh>; })}
+      {v.lamps.map((p, i) => <Glow key={i} tex={gt} p={p} s={5} o={0.8 * o * (0.35 + 0.65 * sm(clamp((p[2] + 8 - zf) / 16)))} />)}
+      <Glow tex={gt} p={[0, 46, -115]} s={36} color="#fffbe0" o={o} />
     </group>
   );
 };
 
 // ---------------------------------------------------------------- street, ground, cypress, painting backdrop
 const Street: React.FC<{fade: number}> = ({fade}) => {
-  const tex = useMemo(() => { const t = strokeTexture(21, ['#ffffff', '#f0c8ff', '#b0a0ff', '#e890c8', '#5a50b0', '#3a3a88'], 0.9); t.repeat.set(3, 40); return t; }, []);
+  const [cob, roof] = useTex(['cobble.png', 'roof.png'], [[4, 46], [30, 10]]); const gt = useGlowTex(); const r = useMemo(() => mulberry(77), []);
+  const far = useMemo(() => [...Array(70)].map(() => [(r() - 0.5) * 380, 0.6 + r() * 2.6, -125 - r() * 125] as [number, number, number]), [r]);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -35]}><planeGeometry args={[46, 180]} /><meshBasicMaterial color="#c096c8" map={tex} transparent opacity={clamp(fade)} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -70]}><planeGeometry args={[900, 380]} /><meshBasicMaterial color="#16254f" transparent opacity={clamp(fade)} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -35]}><planeGeometry args={[54, 180]} /><meshBasicMaterial color="#d3b2d6" map={cob} transparent opacity={clamp(fade)} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -70]}><planeGeometry args={[900, 380]} /><meshBasicMaterial color="#3f7c7a" map={roof} transparent opacity={clamp(fade)} /></mesh>
+      {far.map((p, i) => <Glow key={i} tex={gt} p={p} s={2.2} o={0.85 * clamp(fade)} />)}
     </group>
   );
 };
 const Cypress: React.FC<{fade: number}> = ({fade}) => {
+  const [bark] = useTex(['bark.png'], [[1, 1]]);
   const g = useMemo(() => {
     const pts: THREE.Vector2[] = []; const r = mulberry(3);
-    for (let i = 0; i <= 40; i++) { const t = i / 40; const rad = (1 - Math.pow(t, 1.6)) * (7 + 3.2 * Math.sin(t * 15)) * (0.55 + 0.45 * Math.sin(t * 3.14)) + 0.3; pts.push(new THREE.Vector2(rad, t * 62)); }
+    for (let i = 0; i <= 40; i++) { const t = i / 40; const rad = (1 - Math.pow(t, 1.6)) * (5.2 + 2.6 * Math.sin(t * 15)) * (0.55 + 0.45 * Math.sin(t * 3.14)) + 0.3; pts.push(new THREE.Vector2(rad, t * 62)); }
     const geo = new THREE.LatheGeometry(pts, 20); const p = geo.attributes.position; const c: number[] = []; const uvs: number[] = [];
-    for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 + 0.14 * Math.sin(y * 0.9 + p.getZ(i)))); const k = 0.18 + 0.2 * r(); c.push(0.02 + k * 0.05, 0.05 + k * 0.12, 0.04 + k * 0.09); uvs.push(Math.atan2(p.getZ(i), p.getX(i)) * 1.6, y * 0.05); }
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 + 0.14 * Math.sin(y * 0.9 + p.getZ(i)))); const k = 0.18 + 0.2 * r(); c.push(0.008 + k * 0.02, 0.03 + k * 0.07, 0.02 + k * 0.045); uvs.push(Math.atan2(p.getZ(i), p.getX(i)) * 0.8, y * 0.09); }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); return geo;
   }, []);
-  const tex = useMemo(() => strokeTexture(33, ['#ffffff', '#9ac07a', '#3a5a40', '#1a2a20', '#6a8a50'], 0.1), []);
-  return <mesh geometry={g} position={[-20.6, 0, 48]}><meshBasicMaterial vertexColors map={tex} transparent opacity={clamp(fade)} /></mesh>;
+  return <mesh geometry={g} position={[-20.6, 0, 48]}><meshBasicMaterial vertexColors map={bark} transparent opacity={clamp(fade)} /></mesh>;
 };
 const Backdrop: React.FC<{t: number}> = ({t}) => {
-  const tex = useLoader(THREE.TextureLoader, staticFile('starry_painting.jpg')); tex.colorSpace = THREE.SRGBColorSpace;
+  const [tex] = useTex(['sky.jpg'], [[1, 1]]); tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
   const geo = useMemo(() => new THREE.PlaneGeometry(486, 300, 90, 56), []);
   const base = useMemo(() => Float32Array.from(geo.attributes.position.array as ArrayLike<number>), [geo]);
   const pos = geo.attributes.position as THREE.BufferAttribute;                       // the painting breathes: slow swirling ripples across the canvas
@@ -172,6 +180,20 @@ const Backdrop: React.FC<{t: number}> = ({t}) => {
   }
   pos.needsUpdate = true;
   return <mesh position={[0, 20, -260]} geometry={geo} renderOrder={-1}><meshBasicMaterial map={tex} fog={false} depthWrite={false} toneMapped={false} /></mesh>;
+};
+
+// ---------------------------------------------------------------- our twist: the rider carries a lantern; its light wakes the windows and leaves golden brush-strokes that spiral up into the sky
+const Lantern: React.FC<{t: number}> = ({t}) => {
+  const gt = useGlowTex(); const b = bikeAt(t); const N = 90;
+  const pts = useMemo(() => [...Array(N)].map((_, j) => ({tb: 5.4 + j * 0.055, sw: (j * 2.399) % (Math.PI * 2)})), []);
+  return (
+    <group>
+      <Glow tex={gt} p={[b.x, 1.2, b.z - 1.1]} s={3.2} color="#ffc860" o={0.8} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[b.x, 0.06, b.z - 3.2]}><planeGeometry args={[9, 9]} /><meshBasicMaterial map={gt} color="#ff9a40" transparent opacity={0.38} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} /></mesh>
+      {pts.map((p, j) => { const age = t - p.tb; if (age < 0 || age > 3.4) return null; const bb = bikeAt(p.tb); const k = age / 3.4; const ang = p.sw + age * 2.2; const rr = 0.3 + 1.5 * k;
+        return <Glow key={j} tex={gt} p={[bb.x + Math.sin(ang) * rr, 0.5 + age * 1.15 + Math.cos(ang) * 0.35 * k, bb.z + 1.6 + Math.cos(ang) * rr * 0.6]} s={0.6 + 0.6 * (1 - k)} color={j % 3 ? '#ffc23a' : '#ffe58a'} o={0.7 * (1 - k) * clamp((age - 0.5) / 0.8)} />; })}
+    </group>
+  );
 };
 
 // ---------------------------------------------------------------- the cyclist, seen from behind
@@ -213,8 +235,9 @@ export const Starry: React.FC = () => {
         <Backdrop t={t} />
         <Street fade={fade} />
         <Cypress fade={fade} />
-        <Village fade={fade} />
+        <Village fade={fade} t={t} />
         {t > 5.2 && <Cyclist t={t} />}
+        {t > 5.4 && <Lantern t={t} />}
       </ThreeCanvas>
     </AbsoluteFill>
   );

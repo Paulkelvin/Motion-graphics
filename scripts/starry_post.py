@@ -5,18 +5,32 @@ cap = cv2.VideoCapture(SRC); W, H = int(cap.get(3)), int(cap.get(4)); N = int(ca
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); cx, cy = W / 2, H * 0.52
 rad = np.hypot((xx - cx) / (W / 2), (yy - cy) / (H / 2)); vig = (1 - 0.28 * np.clip(rad - 0.45, 0, 1) ** 1.4)[..., None]
 rng = np.random.default_rng(3); canvas = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.1)[..., None] * 5.0
+def flow_paint(img, steps=5, step=2.0, sigma=5):
+    """Smooth along the local edge direction so every surface looks brushed, keep detail by blending back some of the original, lift saturation, add bloom on the lights."""
+    f = img.astype(np.float32); g = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255, (0, 0), 1.2)
+    gx = cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)
+    jxx, jyy, jxy = [cv2.GaussianBlur(a, (0, 0), sigma) for a in (gx * gx, gy * gy, gx * gy)]
+    ang = 0.5 * np.arctan2(2 * jxy, jxx - jyy) + np.pi / 2; dx, dy = np.cos(ang).astype(np.float32), np.sin(ang).astype(np.float32)
+    mx, my = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32)); acc = f.copy(); n = 1
+    for s_ in range(1, steps + 1):
+        for sg in (-1, 1): acc += cv2.remap(f, mx + sg * s_ * step * dx, my + sg * s_ * step * dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); n += 1
+    out = 0.62 * (acc / n) + 0.38 * f
+    hsv = cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32); hsv[..., 1] = np.clip(hsv[..., 1] * 1.08, 0, 255); out = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+    lum = out.max(axis=2, keepdims=True); bright = np.clip((lum - 190) / 65, 0, 1) * out; bloom = cv2.GaussianBlur(bright, (0, 0), 14) * 0.9 + cv2.GaussianBlur(bright, (0, 0), 4) * 0.35
+    return out + bloom
+
 def speed(t):                                                       # 0 -> 1 as the camera drops into the street and rushes, easing off near the bike
     return float(np.clip((t - 5.6) / 1.2, 0, 1) * (1 - 0.65 * np.clip((t - 8.6) / 1.4, 0, 1)))
 p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-an", "out/_starry_v.mp4"], stdin=subprocess.PIPE)
 for i in range(N):
     ok, im = cap.read(); t = i / FPS
     if not ok: break
-    st = cv2.stylization(im, sigma_s=22, sigma_r=0.30); f = cv2.addWeighted(im, 0.55, st, 0.45, 0).astype(np.float32)
+    f = flow_paint(im)
     s = speed(t)
     if s > 0.02:                                                    # zoom (speed) blur around the vanishing point, stronger at the edges and on the road
         acc = f.copy(); k = 8
         for j in range(1, k):
-            sc = 1 + 0.045 * s * j / k; M = np.float32([[sc, 0, cx * (1 - sc)], [0, sc, cy * (1 - sc)]]); acc += cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+            sc = 1 + 0.07 * s * j / k; M = np.float32([[sc, 0, cx * (1 - sc)], [0, sc, cy * (1 - sc)]]); acc += cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         acc /= k; wgt = np.clip(rad * 1.1 - 0.15, 0, 1)[..., None] * (0.55 + 0.45 * (yy > cy)[..., None]); f = f * (1 - wgt) + acc * wgt
     f = f * vig + canvas
     p.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
