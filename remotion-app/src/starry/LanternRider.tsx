@@ -150,8 +150,8 @@ const Olive: React.FC<{fade: number}> = ({fade}) => {
     </group>
   );
 };
-const Backdrop: React.FC<{t: number}> = ({t}) => {
-  const [tex] = useTex(['sky2.jpg'], [[1, 1]], true); const c = camAt(t);
+const Backdrop: React.FC<{t: number; ct?: number}> = ({t, ct}) => {
+  const [tex] = useTex(['sky2.jpg'], [[1, 1]], true); const c = camAt(ct ?? t);
   const geo = useMemo(() => new THREE.PlaneGeometry(760, 427.5, 96, 60), []);
   const base = useMemo(() => Float32Array.from(geo.attributes.position.array as ArrayLike<number>), [geo]);
   const pos = geo.attributes.position as THREE.BufferAttribute;                      // the sky breathes: slow swirling ripples
@@ -215,6 +215,21 @@ export const LanternRider: React.FC = () => {
         <Village fade={fade} t={t} />
         {t > 5.2 && <Cyclist t={t} />}
         {t > 5.4 && <Lantern t={t} />}
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};
+
+// the opening picture on its own: sky, moon, stars and sea breathing for 10 s, camera held at the very first frame
+export const SKY_FRAMES = 300;
+const FixedRig: React.FC = () => { const {camera} = useThree(); const c = camAt(0); camera.position.set(...c.p); camera.lookAt(...c.l); (camera as THREE.PerspectiveCamera).fov = 40; camera.updateProjectionMatrix(); return null; };
+export const SkyOnly: React.FC = () => {
+  const f = useCurrentFrame(); const t = f / LR_FPS;
+  return (
+    <AbsoluteFill style={{background: '#131927'}}>
+      <ThreeCanvas width={LR_W} height={LR_H} camera={{fov: 40, near: 0.3, far: 900, position: [0, 26, 120]}} gl={{antialias: true}}>
+        <FixedRig />
+        <Backdrop t={t} ct={0} />
       </ThreeCanvas>
     </AbsoluteFill>
   );
