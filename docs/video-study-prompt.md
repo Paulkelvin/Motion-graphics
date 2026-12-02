@@ -82,6 +82,13 @@ Run the same measurements on my render and on the reference, then check: cut fra
 - Loudness: measure peak after encoding (AAC overshoots), and a limiter's auto-level can raise the peak.
 - Verify the file plays where the user watches it (their phone viewer may mute or fail to load); send audio separately if in doubt.
 
+- (MagnatesMedia study) Never name a transition from sparse frames: view every 2-5 frames across it. My first reading called two camera moves "object wipes"; dense strips showed a pan hidden behind a foreground person and a camera passing a foreground character in the same environment.
+- A "scene change" is only a cut if the environment differs on both sides. Compare both sides.
+- Measure lens distortion with the radial flow profile (outward speed vs radius); superlinear growth means barrel distortion.
+- Check parallax by tracking world-anchored text against the wall.
+- A recording can carry a different-language dub than the original captions; transcribe the file itself.
+- See `docs/technique-library.md` for what we already know how to build, and `docs/PROJECT-STATE.md` for the handoff.
+
 ### 11. External tools worth using (found by research, not yet adopted; check licences)
 - **TransNet V2** (shot-boundary neural net, PyTorch port on PyPI) as a second opinion on cuts.
 - **Gemini API video understanding** (timestamps, on-screen text, audio+visual): a semantic cross-check for "what is happening"; default sampling is about 1 fps, so use a higher frame rate for fast cuts, and treat its output as a claim to verify.
