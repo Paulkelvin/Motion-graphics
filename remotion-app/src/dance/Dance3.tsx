@@ -11,12 +11,12 @@ const k = K as Record<string, number>;
 const WIN = {x: PX(406 / 768, AR_P), y: PY(553 / 1376)};
 const f_px = DH * D0;
 // project a point of a plate (plate pixels + its depth) to the screen for the current camera, so arrows follow what they point at
-const proj = (cam: {d: number; x: number; y: number}, pt: number[], ar: number, amp: number, PW = 768, PH = 1376) => {
+export const proj = (cam: {d: number; x: number; y: number}, pt: number[], ar: number, amp: number, PW = 768, PH = 1376) => {
   const X = (pt[0] / PW - 0.5) * ar, Y = 0.5 - pt[1] / PH, Z = (pt[2] - 0.45) * amp, cz = cam.d * D0;
   return {x: DW / 2 + ((X - cam.x) / (cz - Z)) * f_px, y: DH / 2 - ((Y - cam.y) / (cz - Z)) * f_px};
 };
-const ease = (x: number) => sine(clamp(x));
-const accel = (x: number) => Math.pow(clamp(x), 1.7);
+export const ease = (x: number) => sine(clamp(x));
+export const accel = (x: number) => Math.pow(clamp(x), 1.7);
 
 // ---------------------------------------------------------------- the ink: black (or red) paint floods the frame in blots, then recedes. cov 0..1
 const mulberry = (a: number) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -30,12 +30,12 @@ export const InkLayer: React.FC<{cov: number; color: string; seed?: number; alph
 };
 
 // ---------------------------------------------------------------- hand-drawn extras: a wavy underline and an arrow that tracks a target
-const Underline: React.FC<{x: number; y: number; w: number; t: number; a: number; b: number; fadeA: number; fadeB: number; wave?: number}> = ({x, y, w, t, a, b, fadeA, fadeB, wave = 9}) => {
+export const Underline: React.FC<{x: number; y: number; w: number; t: number; a: number; b: number; fadeA: number; fadeB: number; wave?: number}> = ({x, y, w, t, a, b, fadeA, fadeB, wave = 9}) => {
   const p = seg(t, a, b), op = 1 - seg(t, fadeA, fadeB); if (p <= 0 || op <= 0) return null;
   const d = `M ${x} ${y} q ${w * 0.12} ${-wave} ${w * 0.25} 0 t ${w * 0.25} 0 t ${w * 0.25} 0 t ${w * 0.25} ${-wave * 0.3}`;
   return <svg width={DW} height={DH} style={{position: 'absolute', left: 0, top: 0, opacity: op}}><path d={d} fill="none" stroke="#fff0cf" strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ease(p)} style={{filter: 'drop-shadow(0 0 10px rgba(255,170,70,0.7))'}} /></svg>;
 };
-const Arrow: React.FC<{from: {x: number; y: number}; to: {x: number; y: number}; t: number; a: number; b: number; fadeA: number; fadeB: number; bend?: number}> = ({from, to, t, a, b, fadeA, fadeB, bend = 0.25}) => {
+export const Arrow: React.FC<{from: {x: number; y: number}; to: {x: number; y: number}; t: number; a: number; b: number; fadeA: number; fadeB: number; bend?: number}> = ({from, to, t, a, b, fadeA, fadeB, bend = 0.25}) => {
   const p = seg(t, a, b), op = 1 - seg(t, fadeA, fadeB); if (p <= 0 || op <= 0) return null;
   const mx = (from.x + to.x) / 2, my = (from.y + to.y) / 2, dx = to.x - from.x, dy = to.y - from.y; const cx = mx - dy * bend, cy = my + dx * bend;
   const ang = Math.atan2(to.y - cy, to.x - cx), hl = 46; const h1 = {x: to.x - hl * Math.cos(ang - 0.5), y: to.y - hl * Math.sin(ang - 0.5)}, h2 = {x: to.x - hl * Math.cos(ang + 0.5), y: to.y - hl * Math.sin(ang + 0.5)};
