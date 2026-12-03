@@ -7,8 +7,8 @@ import {Caption, Ink, Cloak, Panel, Shoes, Parchment, Fog, FELL, clamp, sine, ou
 
 // THE DANCING PLAGUE OF 1518, version 2: every plate is a 2.5D scene (picture + AI depth map), and a real perspective camera moves through it.
 export const DANCE2_FRAMES = 1740;
-const DW = 1080, DH = 1920, FOV = 32, D0 = 1 / (2 * Math.tan((FOV * Math.PI) / 360));        // distance at which a plane of height 1 exactly fills the frame
-const AR_P = 768 / 1376, AR_W = 1376 / 768;
+export const DW = 1080, DH = 1920, FOV = 32, D0 = 1 / (2 * Math.tan((FOV * Math.PI) / 360));        // distance at which a plane of height 1 exactly fills the frame
+export const AR_P = 768 / 1376, AR_W = 1376 / 768;
 
 // ---------------------------------------------------------------- a picture displaced by its depth map (near = toward the camera)
 const useDepth = (plate: string, ar: number, amp: number) => {
@@ -23,15 +23,15 @@ const useDepth = (plate: string, ar: number, amp: number) => {
   }, [dmap, ar, amp]);
   return {map, geo};
 };
-const Layer: React.FC<{plate: string; ar: number; amp: number; pos?: [number, number, number]; size?: number; alpha?: string; opacity?: number; tint?: string; order?: number; depthWrite?: boolean}> = ({plate, ar, amp, pos = [0, 0, 0], size = 1, alpha, opacity = 1, tint = '#ffffff', order = 0, depthWrite = true}) => {
+export const Layer: React.FC<{plate: string; ar: number; amp: number; pos?: [number, number, number]; size?: number; alpha?: string; opacity?: number; tint?: string; order?: number; depthWrite?: boolean; blend?: boolean}> = ({plate, ar, amp, pos = [0, 0, 0], size = 1, alpha, opacity = 1, tint = '#ffffff', order = 0, depthWrite = true, blend = false}) => {
   const {map, geo} = useDepth(plate, ar, amp);
   const am = alpha ? useLoader(THREE.TextureLoader, staticFile(alpha)) : null;
-  return <mesh geometry={geo} position={pos} scale={[size, size, size]} renderOrder={order}><meshBasicMaterial map={map} alphaMap={am ?? undefined} alphaTest={am ? 0.5 : 0} transparent={opacity < 1} depthWrite={depthWrite} opacity={opacity} color={tint} toneMapped={false} side={THREE.DoubleSide} /></mesh>;
+  return <mesh geometry={geo} position={pos} scale={[size, size, size]} renderOrder={order}><meshBasicMaterial map={map} alphaMap={am ?? undefined} alphaTest={am && !blend ? 0.5 : 0} transparent={opacity < 1 || blend} depthWrite={depthWrite} opacity={opacity} color={tint} toneMapped={false} side={THREE.DoubleSide} /></mesh>;
 };
-const Rig: React.FC<{d: number; x: number; y: number; tx?: number; ty?: number}> = ({d, x, y, tx, ty}) => {
+export const Rig: React.FC<{d: number; x: number; y: number; tx?: number; ty?: number}> = ({d, x, y, tx, ty}) => {
   const {camera} = useThree(); camera.position.set(x, y, d * D0); camera.lookAt(tx ?? x, ty ?? y, d * D0 - 5); const c = camera as THREE.PerspectiveCamera; c.fov = FOV; c.near = 0.01; c.far = 40; c.updateProjectionMatrix(); return null;
 };
-const Scene: React.FC<{cam: {d: number; x: number; y: number; tx?: number; ty?: number}; children: React.ReactNode; style?: React.CSSProperties}> = ({cam, children, style}) => (
+export const Scene: React.FC<{cam: {d: number; x: number; y: number; tx?: number; ty?: number}; children: React.ReactNode; style?: React.CSSProperties}> = ({cam, children, style}) => (
   <div style={{position: 'absolute', inset: 0, ...style}}>
     <ThreeCanvas width={DW} height={DH} camera={{fov: FOV, near: 0.01, far: 40, position: [0, 0, D0]}} gl={{antialias: true}}>
       <Rig {...cam} />{children}
@@ -39,8 +39,8 @@ const Scene: React.FC<{cam: {d: number; x: number; y: number; tx?: number; ty?: 
   </div>
 );
 // plate fractions -> plane units (x right, y up)
-const PX = (fx: number, ar: number) => (fx - 0.5) * ar, PY = (fy: number) => 0.5 - fy;
-const mixc = (a: number, b: number, k: number) => a + (b - a) * k;
+export const PX = (fx: number, ar: number) => (fx - 0.5) * ar, PY = (fy: number) => 0.5 - fy;
+export const mixc = (a: number, b: number, k: number) => a + (b - a) * k;
 
 // ---------------------------------------------------------------- shots
 const DANCER1 = {x: PX(0.836, AR_W), y: PY(0.52)};

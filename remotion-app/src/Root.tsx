@@ -11,6 +11,7 @@ import {OrbitRing, ORBIT_FRAMES} from './chunk1/OrbitRing';
 import {WindowPush, WP_FRAMES, WP_W, WP_H} from './starry/WindowPush';
 import {Dance, DANCE_FRAMES, DANCE_FPS, DW, DH} from './dance/Dance';
 import {Dance2, DANCE2_FRAMES} from './dance/Dance2';
+import {Dance3, DANCE3_FRAMES} from './dance/Dance3';
 import {Starry, STARRY_FRAMES, STARRY_FPS, SW, SH} from './starry/Starry';
 import {LanternRider, SkyOnly, SKY_FRAMES, LR_FRAMES, LR_FPS, LR_W, LR_H} from './starry/LanternRider';
 
@@ -28,6 +29,7 @@ export const Root: React.FC = () => (
     <Composition id="SkyOnly" component={SkyOnly} durationInFrames={SKY_FRAMES} fps={LR_FPS} width={LR_W} height={LR_H} />
     <Composition id="WindowPush" component={WindowPush} durationInFrames={WP_FRAMES} fps={30} width={WP_W} height={WP_H} />
     <Composition id="Dance" component={Dance} durationInFrames={DANCE_FRAMES} fps={DANCE_FPS} width={DW} height={DH} />
+    <Composition id="Dance3" component={Dance3} durationInFrames={DANCE3_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Dance2" component={Dance2} durationInFrames={DANCE2_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KitDemo" component={Kit} durationInFrames={KIT_FRAMES} fps={30} width={720} height={1280} />
     <Composition id="StyleDriven" component={StyleDriven} durationInFrames={30} fps={30} width={1080} height={1920}

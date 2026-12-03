@@ -37,7 +37,7 @@ const AR_P = 768 / 1376, AR_W = 1376 / 768;
 // ---------------------------------------------------------------- captions (phrase by phrase from the real word times)
 const PHRASES = (() => {
   const ws = words as [string, number, number][]; const out_: {text: string; a: number; b: number}[] = []; let cur: [string, number, number][] = [];
-  ws.forEach((w, i) => { cur.push(w); const end = /[.?:]$/.test(w[0]) || (/,$/.test(w[0]) && cur.length >= 3) || cur.length >= 6; if (end || i === ws.length - 1) { out_.push({text: cur.map((x) => x[0]).join(' '), a: cur[0][1], b: cur[cur.length - 1][2]}); cur = []; } });
+  ws.forEach((w, i) => { cur.push(w); const end = /[.?:]$/.test(w[0]) || (/,$/.test(w[0]) && cur.length >= 2) || cur.length >= 6; if (end || i === ws.length - 1) { out_.push({text: cur.map((x) => x[0]).join(' '), a: cur[0][1], b: cur[cur.length - 1][2]}); cur = []; } });
   return out_;
 })();
 export const Caption: React.FC<{t: number}> = ({t}) => {
@@ -53,9 +53,10 @@ export const Caption: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------------------------------------------------------------- handwriting that is "written": revealed left to right with a soft edge
-export const Ink: React.FC<{text: string; x: number; y: number; size: number; rot?: number; t: number; a: number; b: number; color?: string; family?: string}> = ({text, x, y, size, rot = 0, t, a, b, color = '#fff0cf', family = HAND}) => {
-  const k = seg(t, a, b); if (k <= 0) return null; const fadeOut = 1;
-  return <div style={{position: 'absolute', left: x, top: y, fontFamily: family, fontWeight: 700, fontSize: size, color, whiteSpace: 'nowrap', transform: `rotate(${rot}deg)`, transformOrigin: '0 50%', opacity: fadeOut, WebkitMaskImage: `linear-gradient(90deg, #000 ${k * 108 - 8}%, transparent ${k * 108 + 2}%)`, maskImage: `linear-gradient(90deg, #000 ${k * 108 - 8}%, transparent ${k * 108 + 2}%)`, textShadow: '0 0 22px rgba(255,190,90,0.55), 0 4px 14px rgba(0,0,0,0.85)'}}>{text}</div>;
+export const Ink: React.FC<{text: string; x: number; y: number; size: number; rot?: number; t: number; a: number; b: number; color?: string; family?: string; fadeA?: number; fadeB?: number}> = ({text, x, y, size, rot = 0, t, a, b, color = '#fff0cf', family = HAND, fadeA = 1e9, fadeB = 1e9 + 1}) => {
+  const k = seg(t, a, b); if (k <= 0) return null; const op = 1 - seg(t, fadeA, fadeB); if (op <= 0.001) return null;
+  const rv = k * 112 - 6;                                                       // reveal edge in % of the padded box, so the last letter is always complete
+  return <div style={{position: 'absolute', left: x, top: y, fontFamily: family, fontWeight: 700, fontSize: size, color, whiteSpace: 'nowrap', padding: `${size * 0.15}px ${size * 0.45}px ${size * 0.2}px ${size * 0.15}px`, margin: `-${size * 0.15}px 0 0 -${size * 0.15}px`, transform: `rotate(${rot}deg)`, transformOrigin: '0 50%', opacity: op, WebkitMaskImage: `linear-gradient(90deg, #000 ${rv}%, transparent ${rv + 7}%)`, maskImage: `linear-gradient(90deg, #000 ${rv}%, transparent ${rv + 7}%)`, textShadow: '0 0 22px rgba(255,190,90,0.55), 0 4px 14px rgba(0,0,0,0.85)'}}>{text}</div>;
 };
 
 // ---------------------------------------------------------------- SHOTS
@@ -89,8 +90,8 @@ const Dancer: React.FC<{t: number}> = ({t}) => {                                
     </AbsoluteFill>
   );
 };
-export const Cloak: React.FC<{t: number}> = ({t}) => {                                  // 13.3-15.9 a hooded foreground figure crosses the lens and hides the cut
-  const k = seg(t, 13.25, 15.75); if (k <= 0 || k >= 1) return null; const x = lerp(1900, -2000, sine(k) * 0.5 + k * 0.5);
+export const Cloak: React.FC<{t: number; a?: number; b?: number}> = ({t, a = 13.25, b = 15.75}) => {                                  // 13.3-15.9 a hooded foreground figure crosses the lens and hides the cut
+  const k = seg(t, a, b); if (k <= 0 || k >= 1) return null; const x = lerp(1900, -2000, sine(k) * 0.5 + k * 0.5);
   return (
     <div style={{position: 'absolute', left: x, top: -80, width: 1700, height: DH + 160, filter: 'blur(18px)'}}>
       <svg width={1700} height={DH + 160} viewBox="0 0 1700 2080"><defs><linearGradient id="cl" x1="0" x2="1"><stop offset="0" stopColor="#050406" stopOpacity="0" /><stop offset="0.12" stopColor="#050406" /><stop offset="0.88" stopColor="#0b090a" /><stop offset="1" stopColor="#0b090a" stopOpacity="0" /></linearGradient></defs>
@@ -160,10 +161,10 @@ export const Shoes: React.FC<{t: number}> = ({t}) => {                          
   const cam: Cam = {s: lerp(1.0, 1.1, sine(seg(t, 30.0, 33.0))) * (1 + 0.022 * pulse), fx: 0.5, fy: 0.62};
   return <AbsoluteFill><PlateImg src="P8" ar={AR_P} cam={cam} style={{filter: `brightness(${1 + 0.1 * pulse}) saturate(1.1)`}} /></AbsoluteFill>;
 };
-export const Parchment: React.FC<{t: number}> = ({t}) => {                              // 32.5-35.4 P7 made in code; the red X is drawn on "banned"
-  if (t < 32.45 || t > 35.5) return null;
-  const rise = out(seg(t, 32.5, 33.15)), gone = sine(seg(t, 34.85, 35.45)); const y = (1 - rise) * DH, x = -gone * (DW + 80);
-  const x1 = seg(t, 33.45, 33.85), x2 = seg(t, 33.8, 34.2); const sealK = 1 + 0.04 * Math.sin(t * 9);
+export const Parchment: React.FC<{t: number; r0?: number; xa?: number; xb?: number; g0?: number}> = ({t, r0 = 32.5, xa = 33.45, xb = 33.8, g0 = 34.85}) => {                              // 32.5-35.4 P7 made in code; the red X is drawn on "banned"
+  if (t < r0 - 0.05 || t > g0 + 0.7) return null;
+  const rise = out(seg(t, r0, r0 + 0.65)), gone = sine(seg(t, g0, g0 + 0.6)); const y = (1 - rise) * DH, x = -gone * (DW + 80);
+  const x1 = seg(t, xa, xa + 0.4), x2 = seg(t, xb, xb + 0.4); const sealK = 1 + 0.04 * Math.sin(t * 9);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: DW, height: DH, overflow: 'hidden', background: '#2a1a10', boxShadow: '-30px 0 90px rgba(0,0,0,0.8)'}}>
       <svg width={DW} height={DH} viewBox={`0 0 ${DW} ${DH}`}>
