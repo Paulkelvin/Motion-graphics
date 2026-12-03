@@ -1,0 +1,128 @@
+{
+  "file": "out/dance3_final.mp4",
+  "info": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 30.0,
+    "dur": 55.0,
+    "vfr": false,
+    "avg_fps": 30.0,
+    "audio": true
+  },
+  "picture": {
+    "frame0": {
+      "mean": 32.2,
+      "contrast": 32.4
+    },
+    "flashes": [],
+    "pops": [
+      29.433
+    ],
+    "cuts": [
+      13.833,
+      20.2,
+      20.233,
+      20.267,
+      20.533,
+      20.567,
+      28.567,
+      28.6,
+      28.633,
+      28.667,
+      28.7,
+      30.7,
+      30.733,
+      30.767,
+      30.8,
+      30.833,
+      30.867,
+      30.9,
+      30.933,
+      30.967,
+      32.5,
+      38.367,
+      50.433
+    ],
+    "frozen": [],
+    "flat": [
+      {
+        "from": 51.33,
+        "to": 51.37
+      },
+      {
+        "from": 54.73,
+        "to": 55.0
+      }
+    ],
+    "median_step": 2.431
+  },
+  "cuts_vs_plan": null,
+  "audio": {
+    "lufs": -14.5,
+    "true_peak": -1.2,
+    "loudest_at": 14.35,
+    "loudest_db": -7.5,
+    "p90_db": -12.2,
+    "silence_threshold_db": -30.0,
+    "silences": [
+      {
+        "from": 7.05,
+        "to": 7.55
+      },
+      {
+        "from": 54.25,
+        "to": 55.0
+      }
+    ],
+    "silence_before_peak": false,
+    "planned_silences": []
+  },
+  "texts": [],
+  "sheets": {
+    "beats": "qa/beats_sheet.jpg",
+    "phone": "qa/phone_sheet.jpg",
+    "hook": "qa/hook_sheet.jpg"
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "check": "frame 0",
+      "detail": "mean 32.2, contrast 32.4; still confirm it's a finished composition"
+    },
+    {
+      "level": "PASS",
+      "check": "single-frame flashes",
+      "detail": "none"
+    },
+    {
+      "level": "WARN",
+      "check": "pops",
+      "detail": "small spikes at [29.433]: intended hits, or glitches/stray transitions?"
+    },
+    {
+      "level": "INFO",
+      "check": "detected cuts",
+      "detail": "[13.833, 20.2, 20.233, 20.267, 20.533, 20.567, 28.567, 28.6, 28.633, 28.667, 28.7, 30.7, 30.733, 30.767, 30.8, 30.833, 30.867, 30.9, 30.933, 30.967, 32.5, 38.367, 50.433]"
+    },
+    {
+      "level": "WARN",
+      "check": "flat frames",
+      "detail": "near-uniform frames at [{'from': 51.33, 'to': 51.37}, {'from': 54.73, 'to': 55.0}]: blank transition frames?"
+    },
+    {
+      "level": "PASS",
+      "check": "loudness",
+      "detail": "-14.5 LUFS (target -14.0 +/-1), true peak -1.2 dBTP (<= -1.0)"
+    },
+    {
+      "level": "INFO",
+      "check": "loudest moment",
+      "detail": "loudest 100 ms at 14.35 s (-7.5 dBFS); is this the payoff?"
+    },
+    {
+      "level": "WARN",
+      "check": "silence before peak",
+      "detail": "silences >= 0.4 s below -30.0 dBFS: [{'from': 7.05, 'to': 7.55}, {'from': 54.25, 'to': 55.0}]"
+    }
+  ]
+}
