@@ -1,17 +1,18 @@
-# QA: dance3_final.mp4
+# QA: dance4_final.mp4
 
-1080x1920 @ 30.000 fps, 55.00 s, audio: True
+1080x1920 @ 30.000 fps, 56.67 s, audio: True
 
 | level | check | detail |
 |---|---|---|
 | PASS | frame 0 | mean 32.2, contrast 32.4; still confirm it's a finished composition |
 | PASS | single-frame flashes | none |
-| WARN | pops | small spikes at [29.433]: intended hits, or glitches/stray transitions? |
-| INFO | detected cuts | [13.833, 20.2, 20.233, 20.267, 20.533, 20.567, 28.567, 28.6, 28.633, 28.667, 28.7, 30.7, 30.733, 30.767, 30.8, 30.833, 30.867, 30.9, 30.933, 30.967, 32.5, 38.367, 50.433] |
-| WARN | flat frames | near-uniform frames at [{'from': 51.33, 'to': 51.37}, {'from': 54.73, 'to': 55.0}]: blank transition frames? |
-| PASS | loudness | -14.5 LUFS (target -14.0 +/-1), true peak -1.2 dBTP (<= -1.0) |
-| INFO | loudest moment | loudest 100 ms at 14.35 s (-7.5 dBFS); is this the payoff? |
-| WARN | silence before peak | silences >= 0.4 s below -30.0 dBFS: [{'from': 7.05, 'to': 7.55}, {'from': 54.25, 'to': 55.0}] |
+| PASS | pops | none |
+| INFO | detected cuts | [13.967, 19.467, 26.633, 26.667, 34.567, 34.6, 34.633, 34.667, 34.7, 34.733, 34.767, 34.8, 34.833, 34.867, 34.9, 34.933, 36.4, 45.1, 52.633] |
+| WARN | frozen stretch | 52.63-54.03 s (1.4 s): designed hold or dead air? |
+| WARN | flat frames | near-uniform frames at [{'from': 26.7, 'to': 26.97}, {'from': 54.03, 'to': 54.07}, {'from': 56.4, 'to': 56.67}]: blank transition frames? |
+| PASS | loudness | -14.5 LUFS (target -14.0 +/-1), true peak -1.5 dBTP (<= -1.0) |
+| INFO | loudest moment | loudest 100 ms at 46.55 s (-7.6 dBFS); is this the payoff? |
+| WARN | silence before peak | silences >= 0.4 s below -30.0 dBFS: [{'from': 7.05, 'to': 7.55}, {'from': 13.75, 'to': 14.15}, {'from': 55.4, 'to': 56.65}] |
 
 Sheets: qa/beats_sheet.jpg, qa/phone_sheet.jpg, qa/hook_sheet.jpg
 Look at all three: numbers catch broken, not bad. The hook sheet is the muted test.
