@@ -19,6 +19,19 @@ Repo: github.com/Paulkelvin/Motion-graphics, working branch `claude/video-style-
 4. **Sky loops**: 10 s landscape `out/sky_10s.mp4`; reel size with turning spirals `out/sky_reel_10s.mp4` (`scripts/make_sky_portrait.py`, `sky_reel_finish.py`).
 5. **Study of the MagnatesMedia-style demo** (the user's reference for "documentary animation"): `docs/studies/magnatesmedia-demo-study.md` (frame-by-frame, with corrections), the earlier reference study in `docs/styles/ref1-*`.
 6. **Window push-through demo** (`WindowPush.tsx`, `out/window_push_demo.mp4`): the user confirmed this is the kind of move they want.
+7. **The Dancing Plague of 1518** (reel, 1080x1920, 30 fps): current version v4, `out/dance4_final.mp4` (56.7 s). Comp `Dance4` (`remotion-app/src/dance/Dance4.tsx`, uses helpers from `Dance.tsx`, `Dance2.tsx`, `Dance3.tsx`). Plates P1-P6, P8-P14 in `remotion-app/public/dance/` with depth maps (`scripts/make_depth.py`). Pipeline: voice `scripts/dance_voice.py` (inputs/dance/voice3, git-ignored) -> timeline `scripts/dance_timeline4.py` (K4.json drives picture AND sound) -> render `npx remotion render Dance4 ... --gl=swangle --concurrency=1` (4 workers draw tiled frames) -> `scripts/fix_bad_frames.py` -> `scripts/dance4_post.py` (zoom blur, bloom, grain, sound master) with `scripts/dance4_sound.py` -> `qa_video.py`. Story rule learned: the film must make the viewer feel the dancing was compulsive, not chosen. Rotate the ElevenLabs key.
+8. **Studies**: starter kit (`docs/studies/starter-kit-study.md`; HyperFrames prompt book, not our stack). After Effects-style effects list and the Blender test: `docs/ae-effects-playbook.md`. Still to study (one at a time, user prompts each): "Motion Graphics with Claude Code" PDF, "The Claude Code Bible" PDF, "Claude Code Bible Starter Kit" zip.
+
+## Standing lessons for future graphics (the user asked to keep these)
+- **Smooth = continuity across every hand-off**: position, scale, speed, ease slope, motion-blur length, brightness, grain must match on both sides; swap at peak speed under blur. Build an optical-flow check for velocity jumps (not built yet).
+- **Never hard seams, harsh sound accents, vanishing subjects, edits that are too fast, retakes.** The user likes slow beauty, depth, picture-out-of-picture, soft sound, handwritten labels with arrows pointing at real things (project them to the depth target, never guess).
+- **Transitions must be very nice**: use effects from the studied references or After Effects-style variations. Missing and wanted: true motion blur (sub-frame sampling), match cuts, true directional whip blur, speed ramps, rack focus, particles, text-as-mask, liquid warp, camera projection onto real 3D geometry (Blender, see playbook).
+- **Story first**: read the whole film as one spoken piece; every line needs its own picture; labels point at the right object (a place gets an underline, not an arrow to a person); no drawn bars or ruler-straight props on painted plates.
+- **Safe zones** (from the starter kit): text inside the middle 80% of width; captions in the bottom third; Instagram: words 170-1330 px from the top, right edge clear; no graphics in the first 3 s over footage.
+- **Mix target**: voice at least 12 LU over music+effects, master -14 LUFS, true peak under -1 dB (not yet measured on our reels).
+- **Blender works headless here** (`pip install bpy`, Cycles CPU only; Eevee needs libEGL). Use for 3-6 s hero shots only.
+- Flow images are free (user generates from our prompts; I cannot make painted plates); only Veo clips cost credits. Avoid Nigerian/African topics and Sanity searches.
+- Pilot next (awaiting the user's go): 5 s facade-to-window-to-room-to-subject camera move in Blender with projected plates.
 
 ## Open decisions / next
 - The user will send **another video to study deeply**; then ask "can you build it?". Use `docs/video-study-prompt.md` (v3) and `docs/technique-library.md`.

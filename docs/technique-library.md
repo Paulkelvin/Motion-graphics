@@ -33,3 +33,12 @@ Full per-move analysis (what / why then / how, parameters, when NOT to use) is i
 
 ## From the OpenAI documentary study (see docs/studies/openai-doc-study.md)
 Chapter ritual (fade -> hex tunnel -> 3D logo -> metal title), chatbot-UI chapter card, polaroid card drop-in/drift/exit, card-to-fullscreen dive, handwritten labels with drawn arrows, foreground-object wipes (leaves/door/head), window pull-back to a facade, fire-on-money, hologram brain bloom, teal->red colour flip, slot-machine letter flip, tilted-text straighten, grid-of-cards stagger, lower-third tags (3D on a table), ink-stain portrait mask, tweet card + highlight sweep. 28 transitions catalogued with mechanism, why, and build notes.
+
+## Added with Dancing Plague v3/v4
+- Ink-bleed transition: CSS mask-image with a per-frame SVG of blots (circles + feTurbulence + feDisplacementMap), a dark layer covers shot A then recedes to reveal B. `InkLayer` in `Dance3.tsx`.
+- Scale-through dive: camera accelerates (power 1.7) at the subject, swap at peak, zoom blur peaks at the swap (Python post pass, ~0.7 s window each side).
+- Tilt whip: shot A slides up with blur while shot B enters from below (used to look down at feet).
+- Window pass-through with alpha-cut plate (no glass layer: painted glass showed fake bars).
+- Labels: handwriting reveal by gradient mask (`Ink`), wavy underline for places (`Underline`), curved arrow that tracks a depth-projected target (`Arrow`, `proj`).
+- Timeline-driven build: `K4.json` from real word timestamps feeds picture, captions and sound.
+- Depth plates: `scripts/make_depth.py` (Depth-Anything-V2-Small, cached locally).
